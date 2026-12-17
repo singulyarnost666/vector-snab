@@ -1,0 +1,47 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мобильная версия · vector-snab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;background:radial-gradient(ellipse at top,#f9fafc,#dce2ec);display:grid;place-items:center;overflow:hidden;font:16px system-ui;color:#121820}
+main{width:402px;height:874px;background:#fff;border-radius:54px;overflow:hidden;box-shadow:0 0 0 8px #101114,0 0 0 11px #87898e,0 22px 70px #11223b40;position:absolute;transform:scale(var(--scale,1))}
+header,footer{display:flex;align-items:center;justify-content:space-between}header{height:60px;padding:0 40px 0 50px;font-weight:650}header:before{content:'';position:absolute;left:138px;top:11px;width:126px;height:36px;border-radius:30px;background:black}
+iframe{display:block;width:402px;height:714px;border:0}footer{height:100px;padding:0 20px 14px;background:#f6f7fa}button{background:white;border:1px solid #e3e5e9;font:inherit;box-shadow:0 3px 8px #2535530c;cursor:pointer;height:46px;border-radius:32px;width:46px}button:hover{background:#e5edfc}#home{width:248px;font-weight:550;font-size:15px}footer:after{content:'';position:absolute;bottom:9px;left:134px;width:134px;height:5px;border-radius:8px;background:#16171a}
+
+body{padding-top:54px}
+nav{display:flex;position:fixed;top:10px;justify-content:center;align-items:center;gap:8px;font-size:13px;font-weight:600;z-index:2}
+select{font:inherit;background:white;padding:8px 12px;border:1px solid #cbd4df;border-radius:10px;color:#192838}
+main{width:var(--w);height:var(--h);top:calc(50% + 27px);transform:translateY(-50%) scale(var(--scale))}
+iframe{width:100%;height:calc(100% - 160px)}
+header:before,footer:after{left:50%;transform:translateX(-50%)}
+header{padding-inline:7%}
+footer{padding-inline:4%;gap:6px}
+footer button{flex-shrink:0}
+#home{flex:1}
+</style>
+<nav><label for="phone">Экран</label><select id="phone">
+<option value="320,568">320 × 568 · XS</option>
+<option value="360,800">360 × 800 · Android</option>
+<option value="375,667">375 × 667 · iPhone 6s</option>
+<option value="390,844">390 × 844</option>
+<option value="402,874" selected>402 × 874 · iPhone 17 Pro</option>
+<option value="412,915">412 × 915 · Android</option>
+<option value="440,956">440 × 956 · Pro Max</option>
+</select><a id="review" style="color:#2351ac" href="/assets/mobile-review.html">Режим правок</a></nav>
+<main><header>9:41<svg width="73" height="16" viewBox="0 0 73 16" fill="currentColor"><path d="M0 14V10H3V14M5 14V7H8V14M10 14V4H13V14M15 14V1H18V14M23 5Q32 -3 41 5L39 7Q32 1 25 7M26 9Q32 3 38 9L36 11Q32 7 28 11M29 12Q32 9 35 12L32 15"/><rect x="46" y="2" width="24" height="12" rx="4" fill="none" stroke="gray"/><rect x="48" y="4" width="20" height="8" rx="2"/><path d="M72 6V10" stroke="gray" stroke-width="2"/></svg></header>
+<iframe title="Мобильная версия vector-snab" src="/#product/1004801"></iframe>
+<footer><button aria-label="Назад" onclick="history.back()">←</button><button id="home" title="На главную" onclick="frames[0].location.hash='home'">vector-snab</button><button aria-label="Обновить" onclick="frames[0].location.reload()">↻</button></footer></main>
+<script>
+const picker=document.querySelector('select');
+const frame=document.querySelector('iframe');
+const preferred=[...picker.options].find(o=>o.value.split(',')[0]===new URLSearchParams(location.search).get('width'));
+if(preferred)picker.value=preferred.value;
+if(location.hash)frame.src='/'+location.hash;
+document.querySelector('#review').onclick=e=>{e.currentTarget.href='/assets/mobile-review.html?width='+parseInt(picker.value)+frame.contentWindow.location.hash};
+function fit(){
+ const [width,height]=picker.value.split(',').map(Number);
+ const style=document.querySelector('main').style;
+ style.setProperty('--w',width+'px');
+ style.setProperty('--h',height+'px');
+ style.setProperty('--scale',Math.min(1,(innerHeight-94)/height,(innerWidth-36)/width));
+}
+picker.onchange=fit;fit();addEventListener('resize',fit)
+</script></html>

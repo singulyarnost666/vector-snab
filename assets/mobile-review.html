@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru" data-mobile-review>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Мобильная версия · vector-snab</title>
+<style id="shop-styles"></style>
+<style>
+html{background:#dce2ec}
+body{max-width:var(--screen);margin:auto;min-height:100vh;box-shadow:0 0 32px #1623391c}
+#app .mobile-dock,html #modal[open],#toast{max-width:min(100%,var(--screen));margin-inline:auto}
+#mega-menu{max-width:calc(var(--screen) - 16px);margin-inline:auto}
+#review-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;color:#213249;background:#edf2fa;font:13px system-ui}
+#review-bar select{font:inherit;max-width:63%;padding:6px;border:1px solid #c9d4e4;border-radius:7px;background:white;color:inherit}
+#review-bar a{color:#2351ac}
+</style>
+</head><body>
+<div id="review-bar"><select aria-label="Ширина экрана"><option value="320,568">320 × 568 · XS</option>
+<option value="360,800">360 × 800 · Android</option>
+<option value="375,667">375 × 667 · iPhone 6s</option>
+<option value="390,844">390 × 844</option>
+<option value="402,874" selected>402 × 874 · iPhone 17 Pro</option>
+<option value="412,915">412 × 915 · Android</option>
+<option value="440,956">440 × 956 · Pro Max</option>
+</select>
+<a id="device" href="/assets/iphone-17-pro.html">В рамке ↗</a></div>
+<div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="modal"></dialog>
+<script type="module">
+const picker=document.querySelector('#review-bar select');
+const query=new URLSearchParams(location.search);
+const option=[...picker.options].find(o=>o.value.split(',')[0]===query.get('width'));
+if(option) picker.value=option.value;
+const css=(await Promise.all(['/style.css','/mobile.css'].map(async url=>(await fetch(url)).text()))).join('\n');
+function layout(){
+ const width=Math.min(document.documentElement.clientWidth,parseInt(picker.value));
+ document.documentElement.style.setProperty('--screen',width+'px');
+ document.querySelector('#shop-styles').textContent=css
+  .replace(/@media\s*\((max|min)-width:\s*(\d+)px\)/g,(_,mode,n)=>(mode==='max'?width<=n:width>=n)?'@media all':'@media not all')
+  .replace(/([\d.]+)vw\b/g,(_,n)=>Number(n)*width/100+'px');
+}
+picker.onchange=()=>{
+ const url=new URL(location.href);
+ url.searchParams.set('width',parseInt(picker.value));
+ history.replaceState(null,'',url);
+ layout();
+};
+layout();
+window.addEventListener('resize',layout);
+if(!location.hash)location.hash='home';
+// Keep in-page product links in this review tab even with a root base URL.
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
+ if(!link)return;
+ link.href=location.pathname+location.search+link.getAttribute('href');
+},true);
+document.querySelector('#device').onclick=e=>{e.currentTarget.href='/assets/iphone-17-pro.html?width='+parseInt(picker.value)+location.hash};
+await import('/app.js');
+</script></body></html>

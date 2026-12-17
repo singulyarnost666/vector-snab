@@ -1,0 +1,11 @@
+{
+  "name": "taktichesky-product-parser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "parse": "node scripts/crawl.mjs",
+    "export": "node .artifact/export.mjs"
+  },
+  "dependencies": {"crawler": "2.1.1"}
+}

@@ -1,0 +1,18 @@
+{
+  "tool": "image_gen built-in",
+  "type": "generated editorial photography",
+  "images": [
+    {
+      "file": "military-drone-preparation.png",
+      "prompt": "Use case: photorealistic-natural. Asset: premium drone store homepage photograph, landscape 3:2 composition. Two adult military personnel in unmarked olive camouflage field uniforms and tactical vests, one holding a realistic compact unarmed folding quadcopter camera drone at chest level while the other carefully inspects it. Quiet outdoor training field near a pine forest, early morning natural light, calm professional mood, candid editorial photography, realistic hands, detailed fabric, professional commercial photography, cinematic but natural, subdued olive and cool gray palette. Medium-wide photograph showing upper bodies and the complete drone clearly, subjects centered with some environmental breathing room. No guns, no explosives, no battle, no flags, no insignia, no logos, no text, no watermark."
+    },
+    {
+      "file": "military-drone-operator.png",
+      "prompt": "Use case: photorealistic-natural. Asset: premium drone store homepage photograph, landscape 3:2 composition. An adult military drone operator in unmarked olive camouflage uniform and plain tactical vest, standing in a quiet grassy training field, holding a realistic two-handed drone remote controller with a screen, concentrating on the screen. A compact unarmed camera quadcopter hovering several meters away on the right, clearly recognizable, pine forest in background. Three-quarter side view, medium-wide commercial editorial photograph, natural golden late afternoon light, authentic skin texture, correct hands and controller, understated muted forest green and gray color palette, cinematic depth but natural realistic lighting. No weapons, no battle, no flags, no insignia, no logos, no text, no watermark."
+    },
+    {
+      "file": "military-drone-inspection.png",
+      "prompt": "Use case: photorealistic-natural. Asset: premium drone store homepage photograph, landscape 3:2 composition. Two adult military technical specialists in unmarked neutral olive camouflage uniforms carefully checking an unarmed professional camera quadcopter on a portable field table at an outdoor training area. One kneeling beside the table checking the drone while the other stands with a remote controller. A rugged equipment case and spare drone propellers on the table. Calm professional cooperation, wooded landscape in background. Clear view of the drone, editorial medium-wide photography from natural eye level, soft overcast daylight, detailed believable materials, realistic faces and hands, restrained olive green and cool gray palette, premium commercial campaign photograph. No rifles, no ammunition, no explosives, no combat, no flags, no insignia, no logos, no text, no watermark."
+    }
+  ]
+}

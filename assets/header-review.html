@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Проверка шапки магазина</title>
+<style>body{margin:0;font:14px system-ui}iframe{border:0;display:block}output{display:block;padding:8px}</style>
+<output>Проверка…</output>
+<label>Ширина <input type="number" min="320" max="3840" value="828"></label>
+<iframe title="Шапка" width="828" height="230"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'), report=document.querySelector('output')
+const width=document.querySelector('input')
+width.oninput=()=>{if(width.valueAsNumber>=320)frame.width=width.value}
+const tick=()=>new Promise(requestAnimationFrame)
+const rect=e=>e.getBoundingClientRect()
+const center=e=>rect(e).top+rect(e).height/2
+const aligned=els=>els.every(e=>Math.abs(center(e)-center(els[0]))<2)
+const failures=[]
+const ctx=document.createElement('canvas').getContext('2d')
+let count=0
+async function check(min,max,phone){
+  frame.width=min
+  const doc=frame.contentDocument
+  for(let i=0; i<120; i++){
+    await tick()
+    if(doc.querySelector(phone?'.mobile-contact':'.header-actions'))break
+  }
+  const find=s=>doc.querySelector(s)
+  const header=find('header'), top=find('.header-main'), nav=find('.storefront-nav')
+  const cats=find('.storefront-nav-categories'), search=find('.search'), logo=find('.header-main .logo')
+  const catalog=find('.catalog-btn'), actions=find(phone?'.mobile-contact':'.header-actions')
+  const input=find('#product-search')
+  const links=[...cats.children], help=[...find('.nav-help').children]
+  const row=phone?links:[catalog,...links,...help]
+  const controls=[logo,search,...(phone?[actions,catalog]:actions.children),...row]
+  await doc.fonts.ready
+  // Keep the real header and styles, avoid laying out the entire catalog at each step.
+  doc.querySelectorAll('main,footer').forEach(e=>e.style.display='none')
+  for(let w=min;w<=max;w++){
+    frame.width=w
+    const issues=[]
+    if(!aligned(row))issues.push('перенос меню')
+    if(!aligned(phone?[logo,actions]:[logo,search,actions]) || phone&&!aligned([catalog,search]))issues.push('перенос поиска')
+    if(rect(header).height>(phone?165:170))issues.push('высота')
+    const hint=frame.contentWindow.getComputedStyle(input,'::placeholder')
+    ctx.font=hint.fontWeight+' '+hint.fontSize+' '+hint.fontFamily
+    if(ctx.measureText(input.placeholder).width>input.clientWidth)issues.push('подсказка поиска')
+    // Phone categories extend through the right gutter and scroll inside their own strip.
+    if(top.scrollWidth>top.clientWidth+1)issues.push('верхняя строка')
+    if(phone ? rect(cats).right>doc.documentElement.clientWidth+1 :
+      [nav,cats].some(e=>e.scrollWidth>e.clientWidth+1))issues.push('переполнение меню')
+    const boxes=controls.map(rect)
+    if(boxes.some((a,i)=>!a.height||!a.width||(!phone||i<4)&&(a.left<0||a.right>w)||
+      boxes.slice(i+1).some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)))issues.push('границы кнопок')
+    if(issues.length){
+      const last=failures.at(-1),reason=issues.join(', ')
+      if(last?.reason===reason&&last.end===w-1)last.end=w
+      else failures.push({start:w,end:w,reason})
+    }
+    count++
+  }
+}
+frame.onload=async()=>{
+  try{
+    await check(320,767,true)
+    await check(768,3840,false)
+    report.textContent=JSON.stringify({count,failures})
+    frame.width=828
+  }catch(e){report.textContent=String(e)}
+}
+frame.width=320
+frame.src='/#home'
+</script>
+</html>

@@ -1,0 +1,105 @@
+import { importedProducts } from '../catalog-data.js';
+const fixtureIds=importedProducts.filter(p=>p.price>0).slice(0,6).map(p=>p.id);
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const storage = new Map();
+globalThis.localStorage = {
+  getItem(key) { return storage.get(String(key)) ?? null; },
+  setItem(key, value) { storage.set(String(key), String(value)); },
+  removeItem(key) { storage.delete(String(key)); },
+  clear() { storage.clear(); },
+};
+
+let importSequence = 0;
+const freshStore = () => import(`../store.js?test=${++importSequence}`);
+
+test('malformed persisted JSON restores an empty, usable store', async () => {
+  storage.clear();
+  storage.set('droney-store', '{broken JSON');
+  const { state, addCart } = await freshStore();
+  assert.deepEqual(state, { cart: {}, favorites: [], compare: [] });
+  assert.equal(addCart(fixtureIds[0]), true);
+  assert.equal(JSON.parse(storage.get('droney-store')).cart[fixtureIds[0]], 1);
+});
+
+test('restore rejects unknown IDs and invalid quantities and deduplicates lists', async () => {
+  storage.clear();
+  storage.set('droney-store', JSON.stringify({
+    cart: { [fixtureIds[0]]: 2, [fixtureIds[1]]: 0, [fixtureIds[2]]: -1, [fixtureIds[3]]: 1.5, [fixtureIds[4]]: '3', [fixtureIds[5]]: 1000, 999: 2 },
+    favorites: [fixtureIds[0], String(fixtureIds[0]), fixtureIds[1], 999, 'invalid', null, fixtureIds[1]],
+    compare: [fixtureIds[0], fixtureIds[0], String(fixtureIds[1]), 999, fixtureIds[2], fixtureIds[3], fixtureIds[4]],
+  }));
+  const { state } = await freshStore();
+  assert.deepEqual(state.cart, { [fixtureIds[0]]: 2, [fixtureIds[5]]: 99 });
+  assert.deepEqual(state.favorites, fixtureIds.slice(0,2));
+  assert.deepEqual(state.compare, fixtureIds.slice(0,4));
+});
+
+test('comparison limit rejects a fifth item but permits removal and replacement', async () => {
+  storage.clear();
+  const { state, toggle } = await freshStore();
+  for (const id of fixtureIds.slice(0,4)) assert.equal(toggle('compare', id), true);
+  assert.equal(toggle('compare', fixtureIds[4]), false);
+  assert.deepEqual(state.compare, fixtureIds.slice(0,4));
+  assert.equal(toggle('compare', fixtureIds[1]), true);
+  assert.deepEqual(state.compare, [fixtureIds[0], fixtureIds[2], fixtureIds[3]]);
+  assert.equal(toggle('compare', fixtureIds[4]), true);
+  assert.deepEqual(state.compare, [fixtureIds[0], fixtureIds[2], fixtureIds[3], fixtureIds[4]]);
+});
+
+test('favorites toggle removes existing items and rejects unsupported inputs', async () => {
+  storage.clear();
+  const { state, toggle } = await freshStore();
+  assert.equal(toggle('favorites', String(fixtureIds[0])), true);
+  assert.deepEqual(state.favorites, [fixtureIds[0]]);
+  assert.equal(toggle('favorites', fixtureIds[0]), true);
+  assert.deepEqual(state.favorites, []);
+  assert.equal(toggle('favorites', -999), false);
+  assert.equal(toggle('cart', fixtureIds[0]), false);
+});
+
+test('cart quantities stop at 99 and unknown products are not added', async () => {
+  storage.clear();
+  const { state, addCart } = await freshStore();
+  for (let count = 0; count < 105; count++) assert.equal(addCart(fixtureIds[0]), true);
+  assert.deepEqual(state.cart, { [fixtureIds[0]]: 99 });
+  assert.equal(addCart(999), false);
+  assert.deepEqual(state.cart, { [fixtureIds[0]]: 99 });
+});
+
+test('a fresh module import restores cart, favorites and comparison from persistence', async () => {
+  storage.clear();
+  const first = await freshStore();
+  first.addCart(fixtureIds[1]);
+  first.addCart(fixtureIds[1]);
+  first.toggle('favorites', fixtureIds[2]);
+  first.toggle('compare', fixtureIds[3]);
+  const second = await freshStore();
+  assert.notStrictEqual(second.state, first.state);
+  assert.deepEqual(second.state, { cart: { [fixtureIds[1]]: 2 }, favorites: [fixtureIds[2]], compare: [fixtureIds[3]] });
+  second.state.cart[fixtureIds[1]] = 3;
+  assert.equal(second.save(), true);
+  const third = await freshStore();
+  assert.equal(third.state.cart[fixtureIds[1]], 3);
+});
+
+test('adding a bundle is atomic and respects unknown prices and quantity limits',async()=>{
+ storage.clear();const store=await freshStore();assert.equal(store.addBundle([fixtureIds[0],fixtureIds[1]]),true);
+ assert.deepEqual(store.state.cart,{[fixtureIds[0]]:1,[fixtureIds[1]]:1});
+ store.state.cart[fixtureIds[0]]=99;const before={...store.state.cart};
+ assert.equal(store.addBundle([fixtureIds[0],fixtureIds[1]]),false);assert.deepEqual(store.state.cart,before);
+ assert.equal(store.addBundle([fixtureIds[1],999]),false);assert.deepEqual(store.state.cart,before);
+ const unknown=importedProducts.find(p=>p.price===null);assert.equal(store.addBundle([unknown.id]),false);
+});
+
+test('adding a selected quantity respects the cart limit', async () => {
+  storage.clear();
+  const { state, addCart } = await freshStore();
+  const id = fixtureIds[0];
+  assert.equal(addCart(id, 4), true);
+  assert.equal(state.cart[id], 4);
+  for (const n of [0, -2, 1.5]) assert.equal(addCart(id, n), false);
+  addCart(id, 97);
+  assert.equal(state.cart[id], 99);
+});

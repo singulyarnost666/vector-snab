@@ -1,0 +1,171 @@
+{
+  "source": "product-parser/outputs/drones_russia/products.xlsx",
+  "newRows": 2746,
+  "importedSourceRecords": 2752,
+  "replacedLegacyRecords": 19,
+  "addedRecords": 2733,
+  "retainedLegacyRecords": 281,
+  "totalProducts": 3033,
+  "localImages": 9613,
+  "missingImages": [],
+  "productsWithoutGallery": 2,
+  "variantGroups": 107,
+  "productsWithVariants": 366,
+  "productsWithBox": 190,
+  "productsWithComparison": 159,
+  "matches": [
+    {
+      "oldId": 28517,
+      "newId": 28517,
+      "sourceId": "1010",
+      "oldName": "DJI Mini 3 Pro Fly More Kit Plus комплект",
+      "newName": "Комплект аксессуаров DJI Mini 3 Pro Fly More Kit Plus",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 34005,
+      "newId": 34005,
+      "sourceId": "9848",
+      "oldName": "Зарядное устройство ToolkitRC M6D",
+      "newName": "Зарядное устройство ToolkitRC M6D",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 33846,
+      "newId": 33846,
+      "sourceId": "8461",
+      "oldName": "Зарядный хаб DJI Mavic 4 Pro, одновременно 3 АКБ",
+      "newName": "Зарядный хаб DJI Mavic 4 Pro Parallel Charging Hub",
+      "method": "reviewed equivalence"
+    },
+    {
+      "oldId": 34121,
+      "newId": 34121,
+      "sourceId": "4796",
+      "oldName": "Аккумулятор DJI Mavic 4 PRO",
+      "newName": "Аккумулятор для DJI Mavic 4 Pro",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 34245,
+      "newId": 34245,
+      "sourceId": "1444",
+      "oldName": "Аккумулятор TB30 для DJI Мatrice 30",
+      "newName": "Аккумулятор TB30 DJI Matrice 30",
+      "method": "reviewed equivalence"
+    },
+    {
+      "oldId": 19079,
+      "newId": 19079,
+      "sourceId": "2472",
+      "oldName": "Квадрокоптер DarwinFPV Darwin129 7″ Long Range (PNP)",
+      "newName": "Квадрокоптер DarwinFPV Darwin129 7\" Long Range (PNP)",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 22763,
+      "newId": 22763,
+      "sourceId": "2761",
+      "oldName": "Устройство индивидуального оповещения Таир к детектору дронов Булат 4",
+      "newName": "Устройство индивидуального оповещения «Таир» к детектору БПЛА «Булат» v.4",
+      "method": "reviewed equivalence"
+    },
+    {
+      "oldId": 19067,
+      "newId": 19067,
+      "sourceId": "4396",
+      "oldName": "Квадрокоптер Flywoo Explorer LR 4 HD с O3 Air Unit",
+      "newName": "Квадрокоптер Flywoo Explorer LR 4 HD с O3 Air Unit",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 19031,
+      "newId": 19031,
+      "sourceId": "4425",
+      "oldName": "Квадрокоптер iFlight Chimera7 Pro V2 HD с O3 Air Unit",
+      "newName": "Квадрокоптер iFlight Chimera7 Pro V2 HD с O3 Air Unit",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 18948,
+      "newId": 18948,
+      "sourceId": "4421",
+      "oldName": "Квадрокоптер iFlight Nazgul Evoque F5 V2 Analog (PNP)",
+      "newName": "Квадрокоптер iFlight Nazgul Evoque F5 V2 Analog (PNP)",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 18970,
+      "newId": 18970,
+      "sourceId": "4423",
+      "oldName": "Квадрокоптер iFlight Nazgul Evoque F5D V2 HD с RunCam Link (BNF-DJI)",
+      "newName": "Квадрокоптер iFlight Nazgul Evoque F5D V2 HD с RunCam Link (BNF-DJI)",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 34014,
+      "newId": 34014,
+      "sourceId": "9546",
+      "oldName": "Пропеллеры DJI Mavic 4 Pro",
+      "newName": "Пропеллеры для DJI Mavic 4 Pro",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 34194,
+      "newId": 34194,
+      "sourceId": "3899",
+      "oldName": "Подвес рычаг Yaw для квадрокоптера DJI Mavic 3",
+      "newName": "Рычаг подвеса Yaw для квадрокоптера DJI Mavic 3",
+      "method": "reviewed equivalence"
+    },
+    {
+      "oldId": 34314,
+      "newId": 34314,
+      "sourceId": "2107",
+      "oldName": "Пульт DJI RC 2",
+      "newName": "Пульт DJI RC 2",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 33983,
+      "newId": 33983,
+      "sourceId": "1468",
+      "oldName": "Пульт DJI RC Pro",
+      "newName": "Пульт DJI RC Pro",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 33730,
+      "newId": 33730,
+      "sourceId": "2104",
+      "oldName": "Пульт DJI RC",
+      "newName": "Пульт DJI RC",
+      "method": "normalized exact model and configuration"
+    },
+    {
+      "oldId": 34169,
+      "newId": 34169,
+      "sourceId": "3892",
+      "oldName": "Шлейф подвеса PTZ косичка DJI Mavic 3",
+      "newName": "Шлейф подвеса PTZ косичка для квадрокоптера DJI Mavic 3",
+      "method": "reviewed equivalence"
+    },
+    {
+      "oldId": 34153,
+      "newId": 34153,
+      "sourceId": "3893",
+      "oldName": "Шлейф подвеса PTZ косичка DJI Mavic 3 Pro",
+      "newName": "Шлейф подвеса PTZ косичка для квадрокоптера DJI Mavic 3 PRO",
+      "method": "reviewed equivalence"
+    },
+    {
+      "oldId": 34161,
+      "newId": 34161,
+      "sourceId": "3894",
+      "oldName": "Шлейф подвеса PTZ косичка DJI Mavic 3T",
+      "newName": "Шлейф подвеса PTZ косичка для квадрокоптера DJI Mavic 3T",
+      "method": "reviewed equivalence"
+    }
+  ],
+  "legacyAliases": {}
+}
