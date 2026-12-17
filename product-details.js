@@ -1,6 +1,6 @@
 // Product information is derived only from the imported title and description.
 export const catalogGroups=[
- {id:'chop',name:'Спецсредства для ЧОП',children:[['auto-barriers','Автозаградители'],['blast-localizers','Локализаторы взрыва'],['impact-shields','Противоударные щиты']]},
+ {id:'chop',name:'Спецсредства для ЧОП',children:[['auto-barriers','Автозаградители'],['blast-localizers','Локализаторы взрыва'],['impact-shields','Противоударные щиты'],['armored-folders','Бронепапки']]},
  {id:'drones',name:'Дроны и коптеры',children:[['camera-drones','Дроны с камерой'],['fpv-drones','FPV-дроны'],['industrial-drones','Промышленные БПЛА'],['underwater-drones','Подводные дроны']]},
  {id:'accessories',name:'Аксессуары и запчасти',children:[['batteries','Аккумуляторы'],['chargers','Зарядные устройства'],['controllers','Пульты управления'],['propellers','Пропеллеры'],['cases','Кейсы и сумки'],['goggles','Очки и видеосистемы'],['parts','Запчасти и комплектующие']]},
  {id:'equipment',name:'Другое оборудование',children:[['factory-kits','Заводские комплекты'],['detectors','Детекторы дронов'],['power-stations','Зарядные станции'],['other','Остальное оборудование']]},
@@ -46,9 +46,9 @@ export function productDetails(p){
   if(group==='batteries')fact('chargingPower','Мощность зарядки',/(?:максимальная\s+)?мощность\s+зарядки\s*[:—–-]?\s*(\d{1,4}(?:[.,]\d+)?)\s*(?:Вт|W)/i,m=>`${number(m[1])} Вт`);
   else fact('power','Мощность',/(\d{1,4}(?:[.,]\d+)?)\s*(?:Вт|W)(?![а-яa-z])/i,m=>`${number(m[1])} Вт`);
  }
- const lines=text.split('\n').map(s=>s.trim()).filter(Boolean);let contents=[];
+ const lines=text.split('\n').map(s=>s.trim()).filter(Boolean);let contents=(p.box||[]).map(item=>item.name+(item.quantity?' — '+item.quantity:''));
  const heading=lines.findIndex(l=>/^(?:комплектация|комплект поставки|в комплекте|состав комплекта)(?:\s*[:—–-]|$|\s+включает)/i.test(l));
- if(heading>=0){for(const line of lines.slice(heading+1,heading+21)){if(/^(?:характеристики|тип аппарата|особенности|описание|управление|габариты|технические|доставка|гарантия)/i.test(line)||line.length>180)break;contents.push(line.replace(/^[—–•*-]\s*/,''));}}
+ if(!contents.length&&heading>=0){for(const line of lines.slice(heading+1,heading+21)){if(/^(?:характеристики|тип аппарата|особенности|описание|управление|габариты|технические|доставка|гарантия)/i.test(line)||line.length>180)break;contents.push(line.replace(/^[—–•*-]\s*/,''));}}
  const result={group,facts,contents,models:modelsFor(p)};detailCache.set(p,result);return result;
 }
 export function modelsFor(p){

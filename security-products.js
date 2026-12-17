@@ -50,3 +50,28 @@ export const securityProducts = securityRows.map(([id,name,price,sourceUrl,image
     currency:'RUB',brand:shield?'НПО Спецматериалов':'',sku:String(id),oldPrice:null,description,preview:description,facts,
     properties:facts.map(({label,value})=>({name:label,value})),box:[]};
 });
+
+const secretFolderImages = ['cover',1,2,3,4,5,6].map(part=>'./assets/products/2033302-'+part+'.png');
+const secretFolderDescription = '«Секрет-1М» — односекционная папка для документов со встроенным защитным элементом из СВМПЭ. Наружный чехол из ткани Cordura выпускается в чёрном и зелёном цветах.';
+const secretFolderFacts = [
+  ['type','Тип изделия','Бронепапка'],
+  ['protection','Класс защиты по данным поставщика','Бр1 / С'],
+  ['area','Площадь защиты','до 7 дм²'],
+  ['material','Материал бронеэлемента','СВМПЭ'],
+  ['cover','Покрытие','Ткань Cordura'],
+  ['color','Цвет','Чёрный или зелёный'],
+  ['weight','Масса','не более 1 кг'],
+  ['temperature','Температура эксплуатации','от −40 до +40 °C'],
+  ['humidity','Влажность','до 98%'],
+  ['warranty','Гарантия','12 месяцев'],
+  ['country','Страна производства','Россия']
+].map(([key,label,value])=>({key,label,value}));
+
+securityProducts.unshift({
+  id:2033302,sku:'33302',name:'Бронепапка «Секрет-1М»',price:8000,oldPrice:null,currency:'RUB',
+  source:'detsys',sourceUrl:'https://detsys.ru/catalog/bronepapki/bronepapka_sekret_1m/',brand:'',
+  category:'Бронепапки',categories:['Спецсредства для ЧОП','Бронепапки'],securityGroup:'armored-folders',
+  image:secretFolderImages[0],images:secretFolderImages,description:secretFolderDescription,preview:secretFolderDescription,
+  facts:secretFolderFacts,properties:secretFolderFacts.map(({label,value})=>({name:label,value})),
+  box:['Бронепапка «Секрет-1М»','Паспорт','Упаковочный пакет'].map(name=>({name,quantity:'1 шт.'}))
+});
