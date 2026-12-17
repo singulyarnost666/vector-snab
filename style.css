@@ -1074,23 +1074,23 @@ footer{background:#edf1f7;padding-top:45px;margin-top:0}.footer-main{padding-bot
  .quick-link{font-size:13px}
 }
 .security-banner{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:24px;
   margin-block:40px;padding:clamp(20px,3vw,40px);border-radius:18px;
   background:radial-gradient(ellipse at 82% 60%,#284f94,transparent 53%),linear-gradient(110deg,#152132,#1c304d);
 }
 .security-copy{display:grid;gap:6px;color:#c3d5f5;font-size:14px}
 .security-copy h2{color:white;font-size:clamp(24px,2.5vw,34px);letter-spacing:-.035em;line-height:1.16;margin:0}
 .security-products{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
-.security-link{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:20px;background:white;color:#1c46bc;border-radius:9px;padding:14px 20px;font-size:14px;font-weight:700}
+.security-link{justify-self:center;display:flex;align-items:center;justify-content:center;gap:20px;background:white;color:#1c46bc;border-radius:9px;padding:14px 20px;font-size:14px;font-weight:700}
 .security-link svg{width:18px;height:18px}
 .security-link:hover{background:#e6efff}
 @media(max-width:767px){
-  .security-banner{grid-template-columns:minmax(0,1fr);gap:16px;margin-block:26px;padding:18px 14px 14px}
+  .security-banner{gap:16px;margin-block:26px;padding:18px 14px 14px}
   .security-copy{font-size:12px}
   .security-copy h2{font-size:clamp(20px,5.6vw,24px)}
   .security-products{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
   .security-products .product-card{flex:0 0 min(82%,260px);scroll-snap-align:start}
-  .security-link{grid-area:auto}
+  .security-link{justify-self:stretch}
 }
 
 .security-nav { margin: 0 0 24px; }
