@@ -1,10 +1,12 @@
 // Product information is derived only from the imported title and description.
 export const catalogGroups=[
+ {id:'chop',name:'Спецсредства для ЧОП',children:[['auto-barriers','Автозаградители'],['blast-localizers','Локализаторы взрыва']]},
  {id:'drones',name:'Дроны и коптеры',children:[['camera-drones','Дроны с камерой'],['fpv-drones','FPV-дроны'],['industrial-drones','Промышленные БПЛА'],['underwater-drones','Подводные дроны']]},
  {id:'accessories',name:'Аксессуары и запчасти',children:[['batteries','Аккумуляторы'],['chargers','Зарядные устройства'],['controllers','Пульты управления'],['propellers','Пропеллеры'],['cases','Кейсы и сумки'],['goggles','Очки и видеосистемы'],['parts','Запчасти и комплектующие']]},
  {id:'equipment',name:'Другое оборудование',children:[['factory-kits','Заводские комплекты'],['detectors','Детекторы дронов'],['power-stations','Зарядные станции'],['other','Остальное оборудование']]},
 ];
 export function productGroup(p){
+ if(p.securityGroup)return p.securityGroup;
  const n=p.name.toLocaleLowerCase('ru').replace(/ё/g,'е');
  const path=p.source==='drones_russia'?p.sourceUrl||'':'';
  if(/\/(?:underwater-drones|chasing|fifish)\//.test(path)&&!p.categories.some(c=>/аксессуар|запчаст|аккумулятор/i.test(c)))return 'underwater-drones';
@@ -28,7 +30,7 @@ export function matchesProductGroup(p,value){if(!value)return true;const group=p
 const detailCache=new WeakMap();
 export function productDetails(p){
  if(detailCache.has(p))return detailCache.get(p);
- const text=(p.description||'').replace(/\u200c/g,''),group=productGroup(p),facts=[];
+ const text=(p.description||'').replace(/\u200c/g,''),group=productGroup(p),facts=[...(p.facts||[])];
  if(p.source==='drones_russia'){const mapping={'вес':['weight','Вес'],'взлётный вес':['weight','Вес'],'время работы, мин':['runtime','Время работы, мин'],'время полета, мин':['flight','Время полёта, мин'],'время полёта, мин':['flight','Время полёта, мин'],'разрешение видео':['video','Видео'],'емкость аккумулятора, мач':['capacity','Ёмкость, мА·ч'],'емкость аккумулятора':['capacity','Ёмкость'],'совместимость':['compatibility','Совместимость']};for(const property of p.properties||[]){const key=property.name.toLocaleLowerCase('ru').replace(/ё/g,'е'),mapped=mapping[key]||[key,property.name];if(!facts.some(f=>f.key===mapped[0]))facts.push({key:mapped[0],label:mapped[1],value:property.value,source:property.name+': '+property.value});}const result={group,facts,contents:(p.box||[]).map(item=>item.name+(item.quantity?' — '+item.quantity:'')),models:modelsFor(p)};detailCache.set(p,result);return result;}
  const fact=(key,label,pattern,format)=>{const match=text.match(pattern)||p.name.match(pattern);if(match)facts.push({key,label,value:format(match),source:match[0].trim()});};
  const number=s=>s.replace(',', '.');

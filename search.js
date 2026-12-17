@@ -56,7 +56,7 @@ export function navigationCollections(items, isAccessory) {
   const collections = entries.map(({id,title,buckets,accessoryIds}) => [id,{title,ids:buckets.flat(),accessoryIds}]);
   const ids = items.filter(item => {
     const name = normalizeSearch(item.name);
-    return securityGroups.some(([,pattern]) => pattern.test(name));
+    return Boolean(item.securityGroup) || securityGroups.some(([,pattern]) => pattern.test(name));
   }).map(item=>item.id);
   collections.push(['chop',{title:'Спецсредства для ЧОП',ids}]);
   return collections;

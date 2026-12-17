@@ -103,3 +103,21 @@ test('adding a selected quantity respects the cart limit', async () => {
   addCart(id, 97);
   assert.equal(state.cart[id], 99);
 });
+
+test('security products appear once in the correct sections and can be added to cart', async()=>{
+  storage.clear();
+  const {products,addCart}=await freshStore();
+  const {navigationCollections,searchProducts}=await import('../search.js');
+  const {matchesProductGroup,isCatalogAccessory,productDetails}=await import('../product-details.js');
+  const ids=new Map(navigationCollections(products,isCatalogAccessory)).get('chop').ids;
+  const entries=products.filter(p=>ids.includes(p.id));
+  assert.equal(new Set(products.map(p=>p.id)).size,products.length);
+  assert.equal(entries.filter(p=>matchesProductGroup(p,'blast-localizers')).length,12);
+  const [barrier]=searchProducts(entries,'Лиана 6000');
+  assert.ok(matchesProductGroup(barrier,'auto-barriers'));
+  assert.equal(barrier.price,36400);
+  for(const p of entries.filter(p=>p.securityGroup)){
+    assert.ok(productDetails(p).facts.length);
+    assert.ok(addCart(p.id));
+  }
+});

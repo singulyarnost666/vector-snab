@@ -1,9 +1,10 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { securityProducts } from './security-products.js';
 import { importedProducts } from './catalog-data.js';
 
-const catalog = new Map(importedProducts.map(p=>[p.id,p]));
+const catalog = new Map([...importedProducts,...securityProducts].map(p=>[p.id,p]));
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.avif':'image/avif','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const port=Number(process.env.PORT)||5173;
 const hosts=new Set(['localhost:'+port,'127.0.0.1:'+port]);

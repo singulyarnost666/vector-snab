@@ -197,6 +197,13 @@ function appliedFilters() {
   const chips = labels.filter(([, label]) => label).map(([id, label]) => `<button type="button" data-clear-filter="${id}" aria-label="Снять фильтр: ${escape(label)}">${escape(label)} <span aria-hidden="true">×</span></button>`).join('');
   return chips ? `<div class="applied-filters">${chips}<button type="button" data-reset>Сбросить всё</button></div>` : '';
 }
+function securityNav(current){
+  const group=catalogGroups.find(g=>g.id==='chop');
+  const links=[['chop','Все спецсредства'],...group.children];
+  if(!links.some(([id])=>id===current))return '';
+  return '<nav class="category-chips security-nav" aria-label="Спецсредства для ЧОП">'+links.map(([id,title])=>
+    '<button data-category="'+id+'" '+(id===current?'aria-current="page"':'')+'>'+title+'</button>').join('')+'</nav>';
+}
 function catalog() {
   if (category === 'chop' && !storefrontCategories.get(category).ids.length) {
     return `<main class="container inner catalog-page">
@@ -214,6 +221,7 @@ function catalog() {
   const title = category ? catalogCategoryOptions().find(([id]) => id === category)?.[1] : 'Каталог товаров';
   return `<main class="container inner catalog-page"><div class="breadcrumbs"><a href="#home">Главная</a> / Каталог</div>
     <div class="section-heading"><h1>${escape(title || 'Каталог товаров')}</h1><span class="count">Товаров: ${matches.length}</span></div>
+    ${securityNav(category)}
     <div class="catalog-layout"><aside class="filters"><h2>Фильтры</h2>${filterFields()}</aside><div>
       <div class="catalog-toolbar"><span>Показано ${matches.length ? start + 1 : 0}–${Math.min(start + pageSize, matches.length)} из ${matches.length}</span>
         <button class="mobile-filter" data-filter>${ico('filter')} Фильтры</button>
@@ -625,7 +633,7 @@ document.addEventListener('compositionend',event=>{if(event.target.id==='product
 document.addEventListener('focusin',event=>{if(event.target.id==='product-search')showSearch();});
 document.addEventListener('focusout',event=>{if(event.target.closest('#search-form')&&!event.relatedTarget?.closest('#search-form'))closeSearch();});
 
-function catalogCategoryOptions(){return [['','Все категории'],...[...storefrontCategories].map(([id, entry])=>[id,entry.title]),...catalogGroups.flatMap(group=>[[group.id,group.name],...group.children.filter(([id])=>products.some(p=>productGroup(p)===id))])];}
+function catalogCategoryOptions(){return [['','Все категории'],...[...storefrontCategories].filter(([id])=>id!=='chop').map(([id, entry])=>[id,entry.title]),...catalogGroups.flatMap(group=>[[group.id,group.name],...group.children.filter(([id])=>products.some(p=>productGroup(p)===id))])];}
 function megaMenu(){return `<div class="mega-menu" id="mega-menu" hidden><div class="mega-heading"><strong>Каталог товаров</strong><button data-nav="catalog" class="text-link">Все ${products.length} товаров ${ico('arrow')}</button><button class="mega-close" data-close-mega aria-label="Закрыть каталог">${ico('close')}</button></div><div class="mega-columns">${catalogGroups.map(group=>`<div><button class="mega-group" data-category="${group.id}">${escape(group.name)}</button>${group.children.filter(([id])=>products.some(p=>productGroup(p)===id)).map(([id,name])=>`<button class="mega-category" data-category="${id}"><span>${escape(name)}</span><small>${products.filter(p=>productGroup(p)===id).length}</small></button>`).join('')}</div>`).join('')}</div><div class="mega-bottom"><button data-nav="business">Покупка для организации</button><button data-nav="requests">Мои локальные заявки</button></div></div>`;}
 function closeMega(){const menu=document.querySelector('#mega-menu');if(menu)menu.hidden=true;document.querySelector('[data-mega]')?.setAttribute('aria-expanded','false');}
 function toggleMega(){const menu=document.querySelector('#mega-menu');if(!menu)return;if(!menu.hidden){closeMega();return;}closeSearch();closeSelects();menu.hidden=false;document.querySelector('[data-mega]').setAttribute('aria-expanded','true');menu.querySelector('button')?.focus({preventScroll:true});}
@@ -840,3 +848,11 @@ setInterval(()=>{
 
 restoreRoute();
 render();
+
+// Keep a readable card when the supplier image host is unavailable.
+document.addEventListener('error', event => {
+  const img=event.target;
+  if(img instanceof HTMLImageElement && img.src.startsWith('https://holse-group.ru/')){
+    img.src='./assets/product-placeholder.svg';
+  }
+},true);

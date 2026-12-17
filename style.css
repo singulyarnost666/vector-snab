@@ -1082,3 +1082,7 @@ footer{background:#edf1f7;padding-top:45px;margin-top:0}.footer-main{padding-bot
 .security-art{position:absolute;right:8%;top:50%;transform:translateY(-50%);z-index:-1;display:grid;place-items:center;width:clamp(210px,28vw,390px);aspect-ratio:1;background:repeating-radial-gradient(circle,#99cbff33 0 1px,transparent 2px 28px);border-radius:50%}
 .security-art svg{width:44%;height:44%;stroke-width:1;color:#c0ddff;filter:drop-shadow(0 8px 16px #5396ff)}
 @media(max-width:680px){.security-banner{margin-block:26px}.security-art{right:-68px;opacity:.48}.security-copy strong{max-width:11em}.security-copy>span:first-child{font-size:12px}}
+
+.security-nav { margin: 0 0 24px; }
+.security-nav button[aria-current="page"] { color:white; background:#2455d6; border-color:#2455d6; }
+@media (min-width: 1001px) { .mega-columns { grid-template-columns:repeat(4,minmax(0,1fr)); } }
