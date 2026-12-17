@@ -6,7 +6,7 @@ import {gzipSync} from 'node:zlib';
 const compressedFiles=new Map();
 import {fileURLToPath} from 'node:url';
 const root=path.dirname(fileURLToPath(import.meta.url));
-const publicFiles=['app.js','store.js','catalog-data.js','location.js','search.js','product-details.js','requests.js','style.css'];
+const publicFiles=['app.js','store.js','catalog-data.js','catalog-general.js','location.js','search.js','product-details.js','requests.js','style.css'];
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.gif':'image/gif','.avif':'image/avif','.svg':'image/svg+xml'};
 function version(){const hash=crypto.createHash('sha256');for(const file of ['index.html',...publicFiles]){const stat=fs.statSync(path.join(root,file));hash.update(`${file}:${stat.mtimeMs}:${stat.size}`);}for(const directory of ['assets','assets/hero','assets/products']){hash.update(String(fs.statSync(path.join(root,directory)).mtimeMs));for(const entry of fs.readdirSync(path.join(root,directory),{withFileTypes:true})){if(entry.isFile()){const stat=fs.statSync(path.join(root,directory,entry.name));hash.update(`${entry.name}:${stat.mtimeMs}:${stat.size}`);}}}return hash.digest('hex');}
 let revision=version();setInterval(()=>{try{revision=version();}catch{}},1000).unref();

@@ -6,6 +6,13 @@ export const catalogGroups=[
 ];
 export function productGroup(p){
  const n=p.name.toLocaleLowerCase('ru').replace(/ё/g,'е');
+ if(p.source==='detsys' && p.category!=='Дроны и квадрокоптеры'){
+  if(/детектор (дронов|бпла)|обнаружитель дронов/.test(n))return 'detectors';
+  if(/^портативная электростанция/.test(n))return 'power-stations';
+  if(/^аккумулятор/.test(n))return 'batteries';
+  return 'other';
+ }
+ if(p.source==='detsys' && /^(?:fpv[ -]дрон|готовый fpv набор)/.test(n))return 'fpv-drones';
  const path=p.source==='drones_russia'?p.sourceUrl||'':'';
  if(/\/(?:underwater-drones|chasing|fifish)\//.test(path)&&!p.categories.some(c=>/аксессуар|запчаст|аккумулятор/i.test(c)))return 'underwater-drones';
  if(/детектор|радар/.test(n)&&!p.categories.some(c=>/аксессуар|запчаст/i.test(c)))return 'detectors';
@@ -29,7 +36,7 @@ const detailCache=new WeakMap();
 export function productDetails(p){
  if(detailCache.has(p))return detailCache.get(p);
  const text=(p.description||'').replace(/\u200c/g,''),group=productGroup(p),facts=[];
- if(p.source==='drones_russia'){const mapping={'вес':['weight','Вес'],'взлётный вес':['weight','Вес'],'время работы, мин':['runtime','Время работы, мин'],'время полета, мин':['flight','Время полёта, мин'],'время полёта, мин':['flight','Время полёта, мин'],'разрешение видео':['video','Видео'],'емкость аккумулятора, мач':['capacity','Ёмкость, мА·ч'],'емкость аккумулятора':['capacity','Ёмкость'],'совместимость':['compatibility','Совместимость']};for(const property of p.properties||[]){const key=property.name.toLocaleLowerCase('ru').replace(/ё/g,'е'),mapped=mapping[key]||[key,property.name];if(!facts.some(f=>f.key===mapped[0]))facts.push({key:mapped[0],label:mapped[1],value:property.value,source:property.name+': '+property.value});}const result={group,facts,contents:(p.box||[]).map(item=>item.name+(item.quantity?' — '+item.quantity:'')),models:modelsFor(p)};detailCache.set(p,result);return result;}
+ if(p.source==='drones_russia'||p.source==='detsys'){const mapping={'вес':['weight','Вес'],'взлётный вес':['weight','Вес'],'время работы, мин':['runtime','Время работы, мин'],'время полета, мин':['flight','Время полёта, мин'],'время полёта, мин':['flight','Время полёта, мин'],'разрешение видео':['video','Видео'],'емкость аккумулятора, мач':['capacity','Ёмкость, мА·ч'],'емкость аккумулятора':['capacity','Ёмкость'],'совместимость':['compatibility','Совместимость']};for(const property of p.properties||[]){const key=property.name.toLocaleLowerCase('ru').replace(/ё/g,'е'),mapped=mapping[key]||[key,property.name];if(!facts.some(f=>f.key===mapped[0]))facts.push({key:mapped[0],label:mapped[1],value:property.value,source:property.name+': '+property.value});}const result={group,facts,contents:(p.box||[]).map(item=>item.name+(item.quantity?' — '+item.quantity:'')),models:modelsFor(p)};detailCache.set(p,result);return result;}
  const fact=(key,label,pattern,format)=>{const match=text.match(pattern)||p.name.match(pattern);if(match)facts.push({key,label,value:format(match),source:match[0].trim()});};
  const number=s=>s.replace(',', '.');
  if(['camera-drones','fpv-drones','industrial-drones'].includes(group)){
