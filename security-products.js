@@ -6,14 +6,14 @@ const securityRows = [
   [2001002,"Локализатор взрыва «Фонтан-2» 10У",117180,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-2-10u","./assets/products/2001002-cover.jpg","до 15","280 × 280 × 160"],
   [2001003,"Локализатор взрыва «Фонтан-1» 05К",142380,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-1-05k","./assets/products/2001003-cover.jpg","10","220 × 220 × 180"],
   [2001004,"Локализатор взрыва «Фонтан-2» 3М2",142380,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-2-3m2","./assets/products/2001004-cover.jpg","до 49","520 × 520 × 180"],
-  [2001005,"Локализатор взрыва «Фонтан-1» 10К",150202.5,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-1-10k","./assets/products/2001005-cover.jpg","15","280 × 280 × 160"],
+  [2001005,"Локализатор взрыва «Фонтан-1» 10К",150203,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-1-10k","./assets/products/2001005-cover.jpg","15","280 × 280 × 160"],
   [2001006,"Локализатор взрыва «Фонтан-1» 20К",152355,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-1-20k","./assets/products/2001006-cover.jpg","до 92","520 × 520 × 340"],
   [2001007,"Локализатор взрыва «Фонтан-2» 20У",163275,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-2-20u","./assets/products/2001007-cover.jpg","до 92","620 × 520 × 340"],
   [2001008,"Локализатор взрыва «Фонтан-2» 50М",206640,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-2-50m","./assets/products/2001008-cover.jpg","до 455","870 × 870 × 600"],
-  [2001009,"Авиационный локализатор взрыва «Фонтан-4»",249007.5,"https://holse-group.ru/lokalizatory-vzryva/aviacionnyj-lokalizator-vzryva-fontan-4","./assets/products/2001009-cover.jpg","до 10 / до 15",null],
+  [2001009,"Авиационный локализатор взрыва «Фонтан-4»",249008,"https://holse-group.ru/lokalizatory-vzryva/aviacionnyj-lokalizator-vzryva-fontan-4","./assets/products/2001009-cover.jpg","до 10 / до 15",null],
   [2001010,"Локализатор взрыва «Фонтан-1» 50К",261240,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-1-50k","./assets/products/2001010-cover.jpg","до 455","750 × 1000 × 600"],
   [2001011,"Противоосколочное одеяло «Уют»",276045,"https://holse-group.ru/lokalizatory-vzryva/protivooskolochnoe-odeyalo-uyut","./assets/products/2001011-cover.jpg",null,"1970 × 1550"],
-  [2001012,"Авиационный локализатор взрыва «Фонтан-3» МК-2000",500482.5,"https://holse-group.ru/lokalizatory-vzryva/aviacionnyj-lokalizator-vzryva-fontan-3-mk-2000","./assets/products/2001012-cover.jpg","до 18",null],
+  [2001012,"Авиационный локализатор взрыва «Фонтан-3» МК-2000",500483,"https://holse-group.ru/lokalizatory-vzryva/aviacionnyj-lokalizator-vzryva-fontan-3-mk-2000","./assets/products/2001012-cover.jpg","до 18",null],
 ];
 
 export const securityProducts = securityRows.map(([id,name,price,sourceUrl,image,volume,size])=>{

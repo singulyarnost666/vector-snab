@@ -136,10 +136,10 @@ test('security products appear once in the correct sections and can be added to 
   }
 });
 
-test('localizer prices retain kopecks while whole rubles stay compact', async()=>{
+test('localizer prices are rounded to whole rubles', async()=>{
   const {products,money}=await freshStore();
   const prices=products.filter(p=>p.securityGroup==='blast-localizers').sort((a,b)=>a.id-b.id).map(p=>p.price);
-  assert.deepEqual(prices,[108675,117180,142380,142380,150202.5,152355,163275,206640,249007.5,261240,276045,500482.5]);
-  assert.equal(money(prices[4]).replace(/\s/g,''),'150202,50₽');
+  assert.deepEqual(prices,[108675,117180,142380,142380,150203,152355,163275,206640,249008,261240,276045,500483]);
+  assert.equal(money(prices[4]).replace(/\s/g,''),'150203₽');
   assert.equal(money(prices[0]).replace(/\s/g,''),'108675₽');
 });
