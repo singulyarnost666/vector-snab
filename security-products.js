@@ -1,6 +1,6 @@
 // Independently maintained items, outside the generated workbook exports.
 const securityRows = [
-  [2000330,"Щит противоударный «Пионер»",9200,"https://bron-zaschita.ru/catalog/zashchitnye_shchity/protivoudarnye_shchity/330/","./assets/products/2000330-cover.webp"],
+  [2000330,"Щит противоударный «Пионер»",15200,"https://bron-zaschita.ru/catalog/zashchitnye_shchity/protivoudarnye_shchity/330/","./assets/products/2000330-cover.webp"],
   [2000537,"Автозаградитель «Лиана 6000»",36400,"https://bron-zaschita.ru/catalog/spetssredstva_dlya_chop/537/","./assets/products/2000537-cover.webp"],
   [2001001,"Локализатор взрыва «Фонтан-2» 05У",103500,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-2-05u","./assets/products/2001001-cover.jpg","10","220 × 220 × 180"],
   [2001002,"Локализатор взрыва «Фонтан-2» 10У",111600,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-2-10u","./assets/products/2001002-cover.jpg","до 15","280 × 280 × 160"],
@@ -68,7 +68,7 @@ const secretFolderFacts = [
 ].map(([key,label,value])=>({key,label,value}));
 
 securityProducts.unshift({
-  id:2033302,sku:'33302',name:'Бронепапка «Секрет-1М»',price:8000,oldPrice:null,currency:'RUB',
+  id:2033302,sku:'33302',name:'Бронепапка «Секрет-1М»',price:12900,oldPrice:null,currency:'RUB',
   source:'detsys',sourceUrl:'https://detsys.ru/catalog/bronepapki/bronepapka_sekret_1m/',brand:'',
   category:'Бронепапки',categories:['Спецсредства для ЧОП','Бронепапки'],securityGroup:'armored-folders',
   image:secretFolderImages[0],images:secretFolderImages,description:secretFolderDescription,preview:secretFolderDescription,
