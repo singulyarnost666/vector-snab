@@ -485,7 +485,11 @@ document.addEventListener('click',e=>{
   const trigger=e.target.closest('.select-trigger');if(trigger){const control=trigger.closest('.select-control');if(trigger.getAttribute('aria-expanded')==='true')closeSelects();else openSelect(control);return;}
   if(!e.target.closest('.select-control'))closeSelects();
   if(!e.target.closest('.mega-menu')&&!e.target.closest('[data-mega]'))closeMega();
-  if(!e.target.closest('#search-form'))closeSearch();
+  const searchForm=e.target.closest('#search-form');
+  if(!searchForm)closeSearch();
+  else if(e.target===searchForm || e.target.closest('#search-form > svg')){
+    searchForm.querySelector('#product-search').focus();
+  }
   const b=e.target.closest('button');if(!b)return;
   if (b.dataset.move) {
     const track=b.parentElement.querySelector('.rail-track');
