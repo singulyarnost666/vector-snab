@@ -1,6 +1,7 @@
 // Independently maintained items, outside the generated workbook exports.
 const securityRows = [
-  [2000537,"Автозаградитель «Лиана 6000»",36400,"https://bron-zaschita.ru/catalog/spetssredstva_dlya_chop/537/","./assets/product-placeholder.svg"],
+  [2000330,"Щит противоударный «Пионер»",9200,"https://bron-zaschita.ru/catalog/zashchitnye_shchity/protivoudarnye_shchity/330/","./assets/products/2000330-cover.webp"],
+  [2000537,"Автозаградитель «Лиана 6000»",36400,"https://bron-zaschita.ru/catalog/spetssredstva_dlya_chop/537/","./assets/products/2000537-cover.webp"],
   [2001001,"Локализатор взрыва «Фонтан-2» 05У",103500,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-2-05u","./assets/products/2001001-cover.jpg","10","220 × 220 × 180"],
   [2001002,"Локализатор взрыва «Фонтан-2» 10У",111600,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-2-10u","./assets/products/2001002-cover.jpg","до 15","280 × 280 × 160"],
   [2001003,"Локализатор взрыва «Фонтан-1» 05К",135600,"https://holse-group.ru/lokalizatory-vzryva/lokalizator-vzryva-fontan-1-05k","./assets/products/2001003-cover.jpg","10","220 × 220 × 180"],
@@ -16,26 +17,36 @@ const securityRows = [
 ];
 
 export const securityProducts = securityRows.map(([id,name,price,sourceUrl,image,volume,size])=>{
+  const shield = id===2000330;
   const barrier = id===2000537;
   const blanket = id===2001011;
-  const category = barrier ? 'Автозаградители' : 'Локализаторы взрыва';
-  const type = barrier ? 'Переносное заграждение' : blanket ? 'Противоосколочное одеяло'
+  const securityGroup = shield ? 'impact-shields' : barrier ? 'auto-barriers' : 'blast-localizers';
+  const category = shield ? 'Противоударные щиты' : barrier ? 'Автозаградители' : 'Локализаторы взрыва';
+  const type = shield ? 'Противоударный щит' : barrier ? 'Переносное заграждение' : blanket ? 'Противоосколочное одеяло'
     : name.startsWith('Авиационный') ? 'Авиационный локализатор'
     : name.includes('Фонтан-1') ? 'Контейнер' : 'Накрывной локализатор';
   const facts=[{key:'type',label:'Тип изделия',value:type}];
   if(volume) facts.push({key:'volume',label:'Объём полости',value:volume+' дм³'});
   if(size) facts.push({key:'size',label:blanket?'Размер одеяла':'Размер полости',value:size+' мм'});
+  if(shield) facts.push(
+    {key:'size',label:'Размеры исполнений',value:'600, 1000, 1200 или 1500 × 600 мм'},
+    {key:'handle',label:'Ручка',value:'Двухплоскостная'},
+    {key:'strap',label:'Лямка',value:'Регулируемая, с быстроразъёмным соединением'}
+  );
   if(barrier) facts.push(
     {key:'length',label:'Длина заграждения',value:'6 м'},
     {key:'weight',label:'Масса',value:'около 22 кг'},
     {key:'size',label:'Размер пенала',value:'645 × 400 × 110 мм'},
     {key:'temperature',label:'Рабочая температура',value:'от −60 до +50 °C'}
   );
-  const description = barrier ? 'Переносное автомобильное заграждение для контроля въезда на охраняемую территорию. В сложенном виде образует пенал с ручкой для переноски.'
+  const description = shield ? 'Щит «Пионер» предназначен для защиты от ударов. Ручка рассчитана на хват одной или двумя руками. Доступны четыре исполнения высотой от 600 до 1500 мм при ширине 600 мм.'
+    : barrier ? 'Переносное автомобильное заграждение для контроля въезда на охраняемую территорию. В сложенном виде образует пенал с ручкой для переноски.'
     : blanket ? 'Защитное одеяло для снижения воздействия осколков. Размер полотна — 1970 × 1550 мм.'
     : type+' серии «Фонтан» для ограничения воздействия ударной волны и осколков. Объём внутренней полости — '+volume+' дм³.';
-  return {id,name,price,sourceUrl,image,images:[image],source:barrier?'bron_zaschita':'holse_group',
-    category,categories:['Спецсредства для ЧОП',category],securityGroup:barrier?'auto-barriers':'blast-localizers',
-    currency:'RUB',brand:'',sku:String(id),oldPrice:null,description,preview:description,facts,
+  const imageCount = shield ? 6 : barrier ? 8 : 1;
+  const images = Array.from({length:imageCount},(_,i)=>i ? './assets/products/'+id+'-'+i+'.webp' : image);
+  return {id,name,price,sourceUrl,image,images,source:shield||barrier?'bron_zaschita':'holse_group',
+    category,categories:['Спецсредства для ЧОП',category],securityGroup,
+    currency:'RUB',brand:shield?'НПО Спецматериалов':'',sku:String(id),oldPrice:null,description,preview:description,facts,
     properties:facts.map(({label,value})=>({name:label,value})),box:[]};
 });

@@ -116,6 +116,15 @@ test('security products appear once in the correct sections and can be added to 
   const [barrier]=searchProducts(entries,'Лиана 6000');
   assert.ok(matchesProductGroup(barrier,'auto-barriers'));
   assert.equal(barrier.price,36400);
+  const [shield]=searchProducts(entries,'Пионер');
+  assert.ok(matchesProductGroup(shield,'impact-shields'));
+  assert.equal(shield.price,9200);
+  const {existsSync}=await import('node:fs');
+  for(const [item,count] of [[shield,6],[barrier,8]]){
+    assert.equal(item.image,item.images[0]);
+    assert.equal(new Set(item.images).size,count);
+    for(const src of item.images) assert.ok(existsSync(new URL('../'+src,import.meta.url)),src);
+  }
   for(const p of entries.filter(p=>p.securityGroup)){
     assert.ok(productDetails(p).facts.length);
     assert.ok(addCart(p.id));

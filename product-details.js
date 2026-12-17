@@ -1,6 +1,6 @@
 // Product information is derived only from the imported title and description.
 export const catalogGroups=[
- {id:'chop',name:'Спецсредства для ЧОП',children:[['auto-barriers','Автозаградители'],['blast-localizers','Локализаторы взрыва']]},
+ {id:'chop',name:'Спецсредства для ЧОП',children:[['auto-barriers','Автозаградители'],['blast-localizers','Локализаторы взрыва'],['impact-shields','Противоударные щиты']]},
  {id:'drones',name:'Дроны и коптеры',children:[['camera-drones','Дроны с камерой'],['fpv-drones','FPV-дроны'],['industrial-drones','Промышленные БПЛА'],['underwater-drones','Подводные дроны']]},
  {id:'accessories',name:'Аксессуары и запчасти',children:[['batteries','Аккумуляторы'],['chargers','Зарядные устройства'],['controllers','Пульты управления'],['propellers','Пропеллеры'],['cases','Кейсы и сумки'],['goggles','Очки и видеосистемы'],['parts','Запчасти и комплектующие']]},
  {id:'equipment',name:'Другое оборудование',children:[['factory-kits','Заводские комплекты'],['detectors','Детекторы дронов'],['power-stations','Зарядные станции'],['other','Остальное оборудование']]},
