@@ -67,7 +67,7 @@ export function addCart(id, quantity = 1) {
 }
 
 export const money = (value) => value == null ? 'Цена по запросу' : new Intl.NumberFormat('ru-RU', {
-  style: 'currency', currency: 'RUB', maximumFractionDigits: 0,
+  style: 'currency', currency: 'RUB', minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2,
 }).format(value);
 
 export function addBundle(ids){
