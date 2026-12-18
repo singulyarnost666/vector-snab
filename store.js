@@ -1,5 +1,4 @@
-import { importedProducts } from './catalog-data.js';
-import { generalProducts } from './catalog-general.js';
+import { inventory } from './inventory.js';
 
 // Snapshot of the marked search results. Keep source records intact across imports.
 const hiddenProductIds = new Set([
@@ -7,7 +6,7 @@ const hiddenProductIds = new Set([
   18211,18239,18240,18243,18257,1004275,1004279,1004278,1004281,1004280,1004274,1004273,
   1004272,1004276,1004277,18780
 ]);
-export const products = importedProducts.concat(generalProducts).filter(p=>!hiddenProductIds.has(p.id));
+export const products = inventory.filter(p=>!hiddenProductIds.has(p.id));
 
 const validId = (id) => products.some((product) => product.id === Number(id));
 const cleanList = (value, limit = products.length) => Array.isArray(value)
@@ -67,7 +66,7 @@ export function addCart(id, quantity = 1) {
 }
 
 export const money = (value) => value == null ? 'Цена по запросу' : new Intl.NumberFormat('ru-RU', {
-  style: 'currency', currency: 'RUB', maximumFractionDigits: 0,
+  style: 'currency', currency: 'RUB', minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2,
 }).format(value);
 
 export function addBundle(ids){

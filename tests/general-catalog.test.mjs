@@ -33,7 +33,11 @@ test('new products have local galleries, prices and working category filters', (
   const images = new Set();
   assert.equal(generalProducts.filter(p => p.price > 0).length, report.priced);
   for (const p of generalProducts) {
-    assert.equal(byId.get(p.id), p);
+    const visible = byId.get(p.id);
+    assert.equal(visible.sku, p.sku);
+    assert.equal(visible.name, p.name);
+    assert.ok(p.images.every(image => visible.images.includes(image)));
+    if (!visible.securityGroup) assert.equal(visible, p);
     assert.ok(p.name && p.sku && p.category && p.sourceRow >= 4);
     assert.ok(p.price === null || p.price > 0);
     assert.ok(matchesProductGroup(p, p.category));
@@ -60,4 +64,44 @@ test('the storefront reads the XLSX specifications and kit without replacing exi
   assert.equal(bySku.has('10573'), false);
   assert.equal(byId.get(1004233).source, 'drones_russia');
   assert.ok(bySku.has('10572')); // Standard kit differs from the Fly More Combo.
+});
+
+test('integration keeps the original 5370 IDs and adds only a shield and four arms', () => {
+  const newIds = [4000330, 3014531, 3014532, 3014533, 3014534];
+  const original = new Set([...importedProducts, ...generalProducts].map(p => p.id));
+  assert.equal(products.filter(p => original.has(p.id)).length, 5370);
+  assert.deepEqual(products.filter(p => !original.has(p.id)).map(p => p.id).sort(), newIds.sort());
+  assert.equal(products.length, byId.size);
+  assert.match(byId.get(2000330).name, /Импульс-7В SSD/);
+  assert.equal(byId.get(2000330).price, 75880);
+  assert.match(byId.get(4000330).name, /Пионер/);
+  assert.equal(byId.get(4000330).price, 15200);
+});
+
+test('both inventories contribute photos and specifications without duplicate product cards', async () => {
+  const { securityProducts } = await import('../security-products.js');
+  const matched = products.filter(p => p.securitySourceUrl);
+  assert.equal(matched.length, 14);
+  for (const p of matched) {
+    const source = securityProducts.find(s => s.sourceUrl === p.securitySourceUrl);
+    const base = bySku.get(p.sku);
+    assert.equal(p.price, source.price);
+    assert.ok(source.images.every(file => (p.zoomImages || p.images).includes(file)));
+    assert.ok(base.images.every(file => p.images.includes(file)));
+    assert.equal(new Set(p.images).size, p.images.length);
+    assert.deepEqual(p.box, base.box);
+    assert.ok(base.properties.every(prop => p.properties.some(v => v.value === prop.value)));
+    assert.ok(productDetails(p).facts.length >= base.properties.length);
+    assert.equal(products.filter(item => item.sourceUrl === p.sourceUrl).length, 1);
+    for (const image of [...p.images, ...(p.zoomImages || [])]) {
+      assert.ok(fs.statSync(new URL('../' + image, import.meta.url)).size > 0);
+    }
+  }
+  assert.equal(byId.get(2033302).zoomImages.length, 7);
+  assert.equal(byId.get(2033302).price, 12900);
+  assert.deepEqual(searchProducts(products,'Лиана 6000').map(p => p.id).sort(), [2001701,2002014]);
+  assert.equal(byId.get(2002014).price, 56000);
+  const facts = productDetails(byId.get(2001701)).facts;
+  assert.ok(facts.some(f => f.label === 'Вес (общая таблица)' && f.value === '30 кг'));
+  assert.ok(facts.some(f => f.label === 'Масса (каталог ЧОП)' && f.value === 'около 22 кг'));
 });

@@ -197,6 +197,13 @@ function appliedFilters() {
   const chips = labels.filter(([, label]) => label).map(([id, label]) => `<button type="button" data-clear-filter="${id}" aria-label="Снять фильтр: ${escape(label)}">${escape(label)} <span aria-hidden="true">×</span></button>`).join('');
   return chips ? `<div class="applied-filters">${chips}<button type="button" data-reset>Сбросить всё</button></div>` : '';
 }
+function securityNav(current){
+  const group=catalogGroups.find(g=>g.id==='chop');
+  const links=[['chop','Все спецсредства'],...group.children];
+  if(!links.some(([id])=>id===current))return '';
+  return '<nav class="category-chips security-nav" aria-label="Спецсредства для ЧОП">'+links.map(([id,title])=>
+    '<button data-category="'+id+'" '+(id===current?'aria-current="page"':'')+'>'+title+'</button>').join('')+'</nav>';
+}
 function catalog() {
   if (category === 'chop' && !storefrontCategories.get(category).ids.length) {
     return `<main class="container inner catalog-page">
@@ -214,6 +221,7 @@ function catalog() {
   const title = category ? catalogCategoryOptions().find(([id]) => id === category)?.[1] : 'Каталог товаров';
   return `<main class="container inner catalog-page"><div class="breadcrumbs"><a href="#home">Главная</a> / Каталог</div>
     <div class="section-heading"><h1>${escape(title || 'Каталог товаров')}</h1><span class="count">Товаров: ${matches.length}</span></div>
+    ${securityNav(category)}
     <div class="catalog-layout"><aside class="filters"><h2>Фильтры</h2>${filterFields()}</aside><div>
       <div class="catalog-toolbar"><span>Показано ${matches.length ? start + 1 : 0}–${Math.min(start + pageSize, matches.length)} из ${matches.length}</span>
         <button class="mobile-filter" data-filter>${ico('filter')} Фильтры</button>
@@ -477,7 +485,11 @@ document.addEventListener('click',e=>{
   const trigger=e.target.closest('.select-trigger');if(trigger){const control=trigger.closest('.select-control');if(trigger.getAttribute('aria-expanded')==='true')closeSelects();else openSelect(control);return;}
   if(!e.target.closest('.select-control'))closeSelects();
   if(!e.target.closest('.mega-menu')&&!e.target.closest('[data-mega]'))closeMega();
-  if(!e.target.closest('#search-form'))closeSearch();
+  const searchForm=e.target.closest('#search-form');
+  if(!searchForm)closeSearch();
+  else if(e.target===searchForm || e.target.closest('#search-form > svg')){
+    searchForm.querySelector('#product-search').focus();
+  }
   const b=e.target.closest('button');if(!b)return;
   if (b.dataset.move) {
     const track=b.parentElement.querySelector('.rail-track');
@@ -625,12 +637,33 @@ document.addEventListener('compositionend',event=>{if(event.target.id==='product
 document.addEventListener('focusin',event=>{if(event.target.id==='product-search')showSearch();});
 document.addEventListener('focusout',event=>{if(event.target.closest('#search-form')&&!event.relatedTarget?.closest('#search-form'))closeSearch();});
 
-function productCategory(p){return p.source==='detsys'?p.category:groupLabel(productGroup(p));}
-function catalogCategoryOptions(){return [['','Все категории'],...[...storefrontCategories].map(([id, entry])=>[id,entry.title]),...catalogGroups.flatMap(group=>[[group.id,group.name],...group.children.filter(([id])=>products.some(p=>productGroup(p)===id))]),...categoryNames.map(name=>[name,name])];}
+function productCategory(p){
+  return p.source==='detsys' && !p.securityGroup ? p.category : groupLabel(productGroup(p));
+}
+function catalogCategoryOptions(){
+  const groups = catalogGroups.flatMap(group=>[[group.id,group.name],
+    ...group.children.filter(([id])=>products.some(p=>productGroup(p)===id))]);
+  const labels = new Set(groups.map(([,label])=>label));
+  return [['','Все категории'],
+    ...[...storefrontCategories].filter(([id])=>id!=='chop').map(([id,entry])=>[id,entry.title]),
+    ...groups, ...categoryNames.filter(name=>!labels.has(name)).map(name=>[name,name])];
+}
 function megaMenu(){return `<div class="mega-menu" id="mega-menu" hidden><div class="mega-heading"><strong>Каталог товаров</strong><button data-nav="catalog" class="text-link">Все ${products.length} товаров ${ico('arrow')}</button><button class="mega-close" data-close-mega aria-label="Закрыть каталог">${ico('close')}</button></div><div class="mega-columns">${catalogGroups.map(group=>`<div><button class="mega-group" data-category="${group.id}">${escape(group.name)}</button>${group.children.filter(([id])=>products.some(p=>productGroup(p)===id)).map(([id,name])=>`<button class="mega-category" data-category="${id}"><span>${escape(name)}</span><small>${products.filter(p=>productGroup(p)===id).length}</small></button>`).join('')}</div>`).join('')}</div><div class="mega-bottom"><button data-nav="business">Покупка для организации</button><button data-nav="requests">Мои локальные заявки</button></div></div>`;}
 function closeMega(){const menu=document.querySelector('#mega-menu');if(menu)menu.hidden=true;document.querySelector('[data-mega]')?.setAttribute('aria-expanded','false');}
 function toggleMega(){const menu=document.querySelector('#mega-menu');if(!menu)return;if(!menu.hidden){closeMega();return;}closeSearch();closeSelects();menu.hidden=false;document.querySelector('[data-mega]').setAttribute('aria-expanded','true');menu.querySelector('button')?.focus({preventScroll:true});}
-function homeShopSections(){return `<section class="shop-categories"><div class="section-heading"><h2>Найдите нужное быстрее</h2></div><div class="category-chips">${catalogGroups.flatMap(g=>g.children).filter(([id])=>products.some(p=>productGroup(p)===id)).map(([id,name])=>`<button data-category="${id}">${escape(name)}<span>${products.filter(p=>productGroup(p)===id).length}</span></button>`).join('')}</div></section><a class="security-banner" href="#catalog?category=chop"><span class="security-copy"><span>Для охранных предприятий</span><strong>Спецсредства для ЧОП</strong><span class="security-link">Открыть раздел ${ico("arrow")}</span></span><span class="security-art" aria-hidden="true">${ico("shield")}</span></a><section class="business-callout"><div><h2>Закупка для организации</h2><p>Для компаний и государственных учреждений. Укажите нужные товары и количество. Менеджер уточнит стоимость, сроки поставки и условия оплаты.</p></div><button class="primary" data-inquiry="Заявка организации">Подать заявку</button></section>`;}
+function securityShowcase(){
+  const featured = [2001701,2033302,2000751].map(id=>products.find(p=>p.id===id)).filter(Boolean);
+  const total=storefrontCategories.get('chop').ids.length;
+  return `<section class="security-banner" aria-labelledby="security-title">
+    <div class="security-copy"><span>Для охранных предприятий</span>
+      <h2 id="security-title">Спецсредства для ЧОП</h2>
+      <span class="security-count">Товаров в разделе — ${total}</span>
+    </div>
+    <div class="security-products">${featured.map(card).join('')}</div>
+    <a class="security-link" aria-label="Перейти в каталог спецсредств для ЧОП" href="#catalog?category=chop">Перейти в каталог ${ico('arrow')}</a>
+  </section>`;
+}
+function homeShopSections(){return `<section class="shop-categories"><div class="section-heading"><h2>Найдите нужное быстрее</h2></div><div class="category-chips">${catalogGroups.flatMap(g=>g.children).filter(([id])=>products.some(p=>productGroup(p)===id)).map(([id,name])=>`<button data-category="${id}">${escape(name)}<span>${products.filter(p=>productGroup(p)===id).length}</span></button>`).join('')}</div></section>${securityShowcase()}<section class="business-callout"><div><h2>Закупка для организации</h2><p>Для компаний и государственных учреждений. Укажите нужные товары и количество. Менеджер уточнит стоимость, сроки поставки и условия оплаты.</p></div><button class="primary" data-inquiry="Заявка организации">Подать заявку</button></section>`;}
 function bundlesSection(){return `<section class="bundles-section"><div class="section-heading"><div><h2>Готовые комплекты</h2><p>Актуальную стоимость и наличие комплектов уточняйте у менеджера.</p></div></div><div class="bundle-grid">${availableBundles(products).map(bundle=>`<article class="bundle-card"><h3>${escape(bundle.name)}</h3><p>${escape(bundle.description)}</p><ul>${bundle.products.map(p=>`<li class="${p.id===2658?'combo-photo':''}"><a class="bundle-image" href="#product/${p.id}">${photo(p)}</a><a href="#product/${p.id}">${escape(p.name)}</a><strong>${money(p.price)}</strong></li>`).join('')}</ul><div class="bundle-total"><span>Стоимость комплекта</span><strong>${money(bundle.total)}</strong></div><div class="bundle-actions"><button class="primary" data-add-bundle="${bundle.id}">Добавить комплект</button></div></article>`).join('')}</div></section>`;}
 
 function faqSection(){const questions=[['Как оформить покупку?','Добавьте товары в корзину. Онлайн-оплата и отправка заказов ещё не подключены. Можно сохранить запрос цены или предложение для организации и скачать его.'],['Как узнать стоимость доставки?','Укажите город и адрес в запросе. Доступные способы, стоимость и сроки нужно подтвердить перед покупкой; автоматический расчёт доставки пока не подключён.'],['Какие условия гарантии и возврата?','Гарантия и возврат зависят от товара, продавца и условий поставки. Подтверждённые условия будут добавлены перед запуском. Их можно отдельно уточнить в комментарии к заявке.'],['Можно ли купить для организации?','Да, подготовьте запрос предложения: добавьте позиции и количество, укажите компанию и контакт. Можно приложить до трёх файлов спецификации. Сейчас запрос сохраняется на вашем устройстве.'],['Что означает «Цена по запросу»?','В исходных данных нет положительной цены. Такой товар можно добавить в заявку, избранное и сравнение. Для покупки сначала потребуется подтвердить стоимость.']];return `<section class="shop-faq"><h2>Вопросы о покупке</h2>${questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;}
@@ -659,8 +692,8 @@ function productPanels(p){const details=productDetails(p),tabs=[['description','
 function activateProductTab(tab,scroll=false){if(!['description','specs','delivery','variants'].includes(tab))return;const p=products.find(p=>p.id===Number(view.split('/')[1]));if(!p)return;productTab=tab;document.querySelector('.product-info').outerHTML=productPanels(p);document.querySelector(`[data-product-tab="${tab}"]`)?.focus({preventScroll:true});if(scroll)document.querySelector('.product-info')?.scrollIntoView({block:'start',behavior:'smooth'});}
 
 
-function openLightbox(id,index=0){const p=products.find(p=>p.id===id);if(!p)return;lightboxProduct=p;lightboxIndex=Math.max(0,Math.min(index,p.images.length-1));openDialog(`<div class="lightbox-stage"><button class="lightbox-photo" data-zoom-toggle aria-label="Увеличить фотографию"><img src="${escape(p.images[lightboxIndex]||p.image)}" alt="${escape(p.name)}" draggable="false"></button></div>`,{title:p.name,className:'lightbox-dialog',footer:`<button class="secondary" data-lightbox-step="-1" aria-label="Предыдущее фото">${ico('chevron')}</button><span class="lightbox-counter" aria-live="polite">${lightboxIndex+1} / ${p.images.length||1}</span><button class="secondary" data-zoom-toggle aria-label="Изменить масштаб">${ico("search")}</button><button class="secondary" data-lightbox-step="1" aria-label="Следующее фото">${ico('chevron')}</button>`});}
-function stepLightbox(step){if(!lightboxProduct)return;const p=lightboxProduct;lightboxIndex=(lightboxIndex+step+p.images.length)%p.images.length;const button=modal.querySelector('.lightbox-photo');button.classList.remove('is-zoomed');button.querySelector('img').src=p.images[lightboxIndex];modal.querySelector('.lightbox-counter').textContent=`${lightboxIndex+1} / ${p.images.length}`;}
+function openLightbox(id,index=0){const p=products.find(p=>p.id===id);if(!p)return;lightboxProduct=p;lightboxIndex=Math.max(0,Math.min(index,p.images.length-1));openDialog(`<div class="lightbox-stage"><button class="lightbox-photo" data-zoom-toggle aria-label="Увеличить фотографию"><img src="${escape(p.zoomImages?.[lightboxIndex]||p.images[lightboxIndex]||p.image)}" alt="${escape(p.name)}" draggable="false"></button></div>`,{title:p.name,className:'lightbox-dialog',footer:`<button class="secondary" data-lightbox-step="-1" aria-label="Предыдущее фото">${ico('chevron')}</button><span class="lightbox-counter" aria-live="polite">${lightboxIndex+1} / ${p.images.length||1}</span><button class="secondary" data-zoom-toggle aria-label="Изменить масштаб">${ico("search")}</button><button class="secondary" data-lightbox-step="1" aria-label="Следующее фото">${ico('chevron')}</button>`});}
+function stepLightbox(step){if(!lightboxProduct)return;const p=lightboxProduct;lightboxIndex=(lightboxIndex+step+p.images.length)%p.images.length;const button=modal.querySelector('.lightbox-photo');button.classList.remove('is-zoomed');button.querySelector('img').src=p.zoomImages?.[lightboxIndex]||p.images[lightboxIndex];modal.querySelector('.lightbox-counter').textContent=`${lightboxIndex+1} / ${p.images.length}`;}
 
 function businessPage(){return `<main class="container inner business-page"><div class="breadcrumbs"><a href="#home">Главная</a> / Для организаций</div><div class="business-intro"><div><h1>Покупка для организации</h1><p>Запросите коммерческое предложение для компании или государственного учреждения. Список товаров и спецификацию можно уточнить позже.</p><button class="primary" data-inquiry="Заявка организации">Подать заявку</button><button class="text-link" data-nav="requests">Мои заявки</button></div><div class="business-steps"><div><strong>Выберите позиции</strong><p>Добавьте товары из каталога или перенесите корзину в заявку.</p></div><div><strong>При желании приложите файлы</strong><p>PDF, Excel, CSV, TXT, DOCX или изображения — до 3 файлов.</p></div><div><strong>Сохраните запрос</strong><p>Заявка останется на устройстве. Её можно скачать для дальнейшей отправки.</p></div></div></div>${bundlesSection()}${faqSection()}</main>`;}
 function draftFromProducts(ids){return [...new Set(ids)].map(id=>products.find(p=>p.id===Number(id))).filter(Boolean).map(p=>({id:p.id,quantity:state.cart[p.id]||1}));}
@@ -844,3 +877,11 @@ setInterval(()=>{
 
 restoreRoute();
 render();
+
+// Keep a readable card when the supplier image host is unavailable.
+document.addEventListener('error', event => {
+  const img=event.target;
+  if(img instanceof HTMLImageElement && img.src.startsWith('https://holse-group.ru/')){
+    img.src='./assets/product-placeholder.svg';
+  }
+},true);

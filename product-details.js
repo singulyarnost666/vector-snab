@@ -1,12 +1,17 @@
 // Product information is derived only from the imported title and description.
 export const catalogGroups=[
+ {id:'chop',name:'Спецсредства для ЧОП',children:[['auto-barriers','Автозаградители'],['blast-localizers','Локализаторы взрыва'],['impact-shields','Противоударные щиты'],['armored-folders','Бронепапки']]},
  {id:'drones',name:'Дроны и коптеры',children:[['camera-drones','Дроны с камерой'],['fpv-drones','FPV-дроны'],['industrial-drones','Промышленные БПЛА'],['underwater-drones','Подводные дроны']]},
- {id:'accessories',name:'Аксессуары и запчасти',children:[['batteries','Аккумуляторы'],['chargers','Зарядные устройства'],['controllers','Пульты управления'],['propellers','Пропеллеры'],['cases','Кейсы и сумки'],['goggles','Очки и видеосистемы'],['parts','Запчасти и комплектующие']]},
+ {id:'accessories',name:'Аксессуары и запчасти',children:[['batteries','Аккумуляторы'],['chargers','Зарядные устройства'],['controllers','Пульты управления'],['propellers','Пропеллеры'],['cases','Кейсы и сумки'],['goggles','Очки и видеосистемы'],['arms','Лучи'],['parts','Запчасти и комплектующие']]},
  {id:'equipment',name:'Другое оборудование',children:[['factory-kits','Заводские комплекты'],['detectors','Детекторы дронов'],['power-stations','Зарядные станции'],['other','Остальное оборудование']]},
 ];
 export function productGroup(p){
+ if(p.securityGroup)return p.securityGroup;
  const n=p.name.toLocaleLowerCase('ru').replace(/ё/g,'е');
  if(p.source==='detsys' && p.category!=='Дроны и квадрокоптеры'){
+  if(p.category==='Локализаторы взрыва')return 'blast-localizers';
+  if(p.category==='Бронепапки'||/^бронепапка/.test(n))return 'armored-folders';
+  if(/^автозаградитель/.test(n))return 'auto-barriers';
   if(/детектор (дронов|бпла)|обнаружитель дронов/.test(n))return 'detectors';
   if(/^портативная электростанция/.test(n))return 'power-stations';
   if(/^аккумулятор/.test(n))return 'batteries';
@@ -22,6 +27,7 @@ export function productGroup(p){
  if(/fly more kit|комплект аккумуляторов/.test(n))return 'factory-kits';
  if(/заряд|адаптер питания/.test(n))return 'chargers';
  if(/аккумулятор|батарея|battery/.test(n)&&!/^квадрокоптер/.test(n))return 'batteries';
+ if(p.categories.includes('Лучи')||/^луч(?:и)?\s/.test(n))return 'arms';
  if(/пропеллер|лопаст/.test(n))return 'propellers';
  if(/пульт|джойстик|^dji rc motion|motion controller/.test(n)&&!/^квадрокоптер/.test(n))return 'controllers';
  if(/очки|goggles|видеопередатчик|видеоприемник/.test(n)&&!/^квадрокоптер/.test(n))return 'goggles';
@@ -35,7 +41,7 @@ export function matchesProductGroup(p,value){if(!value)return true;const group=p
 const detailCache=new WeakMap();
 export function productDetails(p){
  if(detailCache.has(p))return detailCache.get(p);
- const text=(p.description||'').replace(/\u200c/g,''),group=productGroup(p),facts=[];
+ const text=(p.description||'').replace(/\u200c/g,''),group=productGroup(p),facts=[...(p.facts||[])];
  if(p.source==='drones_russia'||p.source==='detsys'){const mapping={'вес':['weight','Вес'],'взлётный вес':['weight','Вес'],'время работы, мин':['runtime','Время работы, мин'],'время полета, мин':['flight','Время полёта, мин'],'время полёта, мин':['flight','Время полёта, мин'],'разрешение видео':['video','Видео'],'емкость аккумулятора, мач':['capacity','Ёмкость, мА·ч'],'емкость аккумулятора':['capacity','Ёмкость'],'совместимость':['compatibility','Совместимость']};for(const property of p.properties||[]){const key=property.name.toLocaleLowerCase('ru').replace(/ё/g,'е'),mapped=mapping[key]||[key,property.name];if(!facts.some(f=>f.key===mapped[0]))facts.push({key:mapped[0],label:mapped[1],value:property.value,source:property.name+': '+property.value});}const result={group,facts,contents:(p.box||[]).map(item=>item.name+(item.quantity?' — '+item.quantity:'')),models:modelsFor(p)};detailCache.set(p,result);return result;}
  const fact=(key,label,pattern,format)=>{const match=text.match(pattern)||p.name.match(pattern);if(match)facts.push({key,label,value:format(match),source:match[0].trim()});};
  const number=s=>s.replace(',', '.');
@@ -51,9 +57,9 @@ export function productDetails(p){
   if(group==='batteries')fact('chargingPower','Мощность зарядки',/(?:максимальная\s+)?мощность\s+зарядки\s*[:—–-]?\s*(\d{1,4}(?:[.,]\d+)?)\s*(?:Вт|W)/i,m=>`${number(m[1])} Вт`);
   else fact('power','Мощность',/(\d{1,4}(?:[.,]\d+)?)\s*(?:Вт|W)(?![а-яa-z])/i,m=>`${number(m[1])} Вт`);
  }
- const lines=text.split('\n').map(s=>s.trim()).filter(Boolean);let contents=[];
+ const lines=text.split('\n').map(s=>s.trim()).filter(Boolean);let contents=(p.box||[]).map(item=>item.name+(item.quantity?' — '+item.quantity:''));
  const heading=lines.findIndex(l=>/^(?:комплектация|комплект поставки|в комплекте|состав комплекта)(?:\s*[:—–-]|$|\s+включает)/i.test(l));
- if(heading>=0){for(const line of lines.slice(heading+1,heading+21)){if(/^(?:характеристики|тип аппарата|особенности|описание|управление|габариты|технические|доставка|гарантия)/i.test(line)||line.length>180)break;contents.push(line.replace(/^[—–•*-]\s*/,''));}}
+ if(!contents.length&&heading>=0){for(const line of lines.slice(heading+1,heading+21)){if(/^(?:характеристики|тип аппарата|особенности|описание|управление|габариты|технические|доставка|гарантия)/i.test(line)||line.length>180)break;contents.push(line.replace(/^[—–•*-]\s*/,''));}}
  const result={group,facts,contents,models:modelsFor(p)};detailCache.set(p,result);return result;
 }
 export function modelsFor(p){
