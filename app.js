@@ -643,12 +643,14 @@ function closeMega(){const menu=document.querySelector('#mega-menu');if(menu)men
 function toggleMega(){const menu=document.querySelector('#mega-menu');if(!menu)return;if(!menu.hidden){closeMega();return;}closeSearch();closeSelects();menu.hidden=false;document.querySelector('[data-mega]').setAttribute('aria-expanded','true');menu.querySelector('button')?.focus({preventScroll:true});}
 function securityShowcase(){
   const featured = [2000537,2033302,2001001].map(id=>products.find(p=>p.id===id)).filter(Boolean);
+  const total=storefrontCategories.get('chop').ids.length;
   return `<section class="security-banner" aria-labelledby="security-title">
     <div class="security-copy"><span>Для охранных предприятий</span>
       <h2 id="security-title">Спецсредства для ЧОП</h2>
+      <span class="security-count">Товаров в разделе — ${total}</span>
     </div>
     <div class="security-products">${featured.map(card).join('')}</div>
-    <a class="security-link" href="#catalog?category=chop">Перейти в каталог ${ico('arrow')}</a>
+    <a class="security-link" aria-label="Перейти в каталог спецсредств для ЧОП" href="#catalog?category=chop">Перейти в каталог ${ico('arrow')}</a>
   </section>`;
 }
 function homeShopSections(){return `<section class="shop-categories"><div class="section-heading"><h2>Найдите нужное быстрее</h2></div><div class="category-chips">${catalogGroups.flatMap(g=>g.children).filter(([id])=>products.some(p=>productGroup(p)===id)).map(([id,name])=>`<button data-category="${id}">${escape(name)}<span>${products.filter(p=>productGroup(p)===id).length}</span></button>`).join('')}</div></section>${securityShowcase()}<section class="business-callout"><div><h2>Закупка для организации</h2><p>Для компаний и государственных учреждений. Укажите нужные товары и количество. Менеджер уточнит стоимость, сроки поставки и условия оплаты.</p></div><button class="primary" data-inquiry="Заявка организации">Подать заявку</button></section>`;}
