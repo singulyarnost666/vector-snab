@@ -2,7 +2,7 @@ import fs from 'node:fs';
 fs.rmSync('dist',{recursive:true,force:true});
 fs.mkdirSync('dist',{recursive:true});
 const css=fs.readFileSync('style.css','utf8');
-const data=fs.readFileSync('security-products.js','utf8').replace('export const securityProducts','const securityProducts')+'\n'+fs.readFileSync('catalog-data.js','utf8').replace('export const importedProducts', 'const importedProducts');
+const data=fs.readFileSync('drone-arms.js','utf8').replace('export const droneArms','const droneArms')+'\n'+fs.readFileSync('security-products.js','utf8').replace('export const securityProducts','const securityProducts')+'\n'+fs.readFileSync('catalog-data.js','utf8').replace('export const importedProducts', 'const importedProducts');
 const locationCode=fs.readFileSync('location.js','utf8').replaceAll('export ','');
 const searchCode=fs.readFileSync('search.js','utf8').replaceAll('export ','');
 const detailCode=fs.readFileSync('product-details.js','utf8').replaceAll('export ','');

@@ -1,3 +1,4 @@
+import { droneArms } from './drone-arms.js';
 import { securityProducts } from './security-products.js';
 import { importedProducts } from './catalog-data.js';
 
@@ -7,7 +8,7 @@ const hiddenProductIds = new Set([
   18211,18239,18240,18243,18257,1004275,1004279,1004278,1004281,1004280,1004274,1004273,
   1004272,1004276,1004277,18780
 ]);
-export const products = [...importedProducts,...securityProducts].filter(p=>!hiddenProductIds.has(p.id));
+export const products = [...droneArms,...importedProducts,...securityProducts].filter(p=>!hiddenProductIds.has(p.id));
 
 const validId = (id) => products.some((product) => product.id === Number(id));
 const cleanList = (value, limit = products.length) => Array.isArray(value)

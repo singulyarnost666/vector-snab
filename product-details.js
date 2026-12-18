@@ -2,7 +2,7 @@
 export const catalogGroups=[
  {id:'chop',name:'Спецсредства для ЧОП',children:[['auto-barriers','Автозаградители'],['blast-localizers','Локализаторы взрыва'],['impact-shields','Противоударные щиты'],['armored-folders','Бронепапки']]},
  {id:'drones',name:'Дроны и коптеры',children:[['camera-drones','Дроны с камерой'],['fpv-drones','FPV-дроны'],['industrial-drones','Промышленные БПЛА'],['underwater-drones','Подводные дроны']]},
- {id:'accessories',name:'Аксессуары и запчасти',children:[['batteries','Аккумуляторы'],['chargers','Зарядные устройства'],['controllers','Пульты управления'],['propellers','Пропеллеры'],['cases','Кейсы и сумки'],['goggles','Очки и видеосистемы'],['parts','Запчасти и комплектующие']]},
+ {id:'accessories',name:'Аксессуары и запчасти',children:[['batteries','Аккумуляторы'],['chargers','Зарядные устройства'],['controllers','Пульты управления'],['propellers','Пропеллеры'],['cases','Кейсы и сумки'],['goggles','Очки и видеосистемы'],['arms','Лучи'],['parts','Запчасти и комплектующие']]},
  {id:'equipment',name:'Другое оборудование',children:[['factory-kits','Заводские комплекты'],['detectors','Детекторы дронов'],['power-stations','Зарядные станции'],['other','Остальное оборудование']]},
 ];
 export function productGroup(p){
@@ -17,6 +17,7 @@ export function productGroup(p){
  if(/fly more kit|комплект аккумуляторов/.test(n))return 'factory-kits';
  if(/заряд|адаптер питания/.test(n))return 'chargers';
  if(/аккумулятор|батарея|battery/.test(n)&&!/^квадрокоптер/.test(n))return 'batteries';
+ if(p.categories.includes('Лучи')||/^луч(?:и)?\s/.test(n))return 'arms';
  if(/пропеллер|лопаст/.test(n))return 'propellers';
  if(/пульт|джойстик|^dji rc motion|motion controller/.test(n)&&!/^квадрокоптер/.test(n))return 'controllers';
  if(/очки|goggles|видеопередатчик|видеоприемник/.test(n)&&!/^квадрокоптер/.test(n))return 'goggles';

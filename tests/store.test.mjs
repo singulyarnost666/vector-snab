@@ -143,3 +143,24 @@ test('localizer prices are rounded to whole rubles', async()=>{
   assert.equal(money(prices[4]).replace(/\s/g,''),'150203₽');
   assert.equal(money(prices[0]).replace(/\s/g,''),'108675₽');
 });
+
+test('Matrice 4T arms have distinct positions, complete galleries and matching cart prices',async()=>{
+  storage.clear();
+  const {products,addCart,state}=await freshStore();
+  const {searchProducts}=await import('../search.js');
+  const {matchesProductGroup}=await import('../product-details.js');
+  const {existsSync}=await import('node:fs');
+  const arms=searchProducts(products,'лучи Matrice 4T').filter(p=>p.source==='godrone');
+  assert.equal(arms.length,4);
+  for(const [i,position] of ['передний левый','передний правый','задний правый','задний левый'].entries()){
+    const p=arms.find(item=>item.sku===String(14531+i));
+    assert.ok(p.name.includes(position));
+    assert.ok(matchesProductGroup(p,'arms') && matchesProductGroup(p,'accessories'));
+    assert.equal(p.price,14900);
+    assert.equal(p.image,p.images[0]);
+    assert.equal(new Set(p.images).size,[5,4,5,4][i]);
+    for(const src of p.images)assert.ok(existsSync(new URL('../'+src,import.meta.url)),src);
+    assert.ok(addCart(p.id));
+    assert.equal(state.cart[p.id],1);
+  }
+});
