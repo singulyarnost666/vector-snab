@@ -105,3 +105,21 @@ test('both inventories contribute photos and specifications without duplicate pr
   assert.ok(facts.some(f => f.label === 'Вес (общая таблица)' && f.value === '30 кг'));
   assert.ok(facts.some(f => f.label === 'Масса (каталог ЧОП)' && f.value === 'около 22 кг'));
 });
+
+test('legacy CHOP bookmarks resolve without hijacking current catalog links', async()=>{
+  const {productHash,resolveProductHash}=await import('../inventory.js');
+  const pairs=[[2000330,4000330],[2000537,2001701],
+    ...[2000751,2000752,2000747,2000754,2000748,2000749,2000753,2000755,2001921,2000750,2001744,2001917]
+      .map((id,i)=>[2001001+i,id])];
+  for(const [old,id] of pairs){
+    assert.equal(resolveProductHash('#product/'+old), '#product/'+id);
+    assert.ok(products.find(p=>p.id===id)?.securityGroup);
+  }
+  assert.equal(resolveProductHash('#product/2000330?ref=test'),'#product/4000330?ref=test');
+  assert.equal(resolveProductHash('#catalog?category=chop'),'#catalog?category=chop');
+  for(const {id} of products){
+    const hash=productHash(id);
+    assert.equal(resolveProductHash(hash),hash);
+    assert.equal(Number(hash.split('/')[1]),id);
+  }
+});

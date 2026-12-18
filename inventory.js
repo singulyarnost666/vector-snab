@@ -71,3 +71,21 @@ function buildInventory() {
 }
 
 export const inventory = buildInventory();
+
+// Pre-import CHOP links take precedence. Only the shield's old number
+// is also a live product ID in the general catalog.
+const previousSecurityIds = new Map(securityMatches);
+previousSecurityIds.set(2000330, 4000330);
+
+export const productHash = id => {
+  const previous = previousSecurityIds.get(Number(id));
+  return '#product/' + id + (previous && previous !== Number(id) ? '/general' : '');
+};
+
+export const resolveProductHash = hash => {
+  const match = /^#product\/(\d+)(\/general)?(\?.*)?$/.exec(hash);
+  if (!match) return hash;
+  const id = Number(match[1]);
+  const target = match[2] ? id : previousSecurityIds.get(id) ?? id;
+  return productHash(target) + (match[3] || '');
+};
