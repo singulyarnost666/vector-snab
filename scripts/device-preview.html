@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Телефон · vector-snab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:auto 1fr;background:#e8edf4;color:#1b2639;font:14px system-ui,sans-serif}
+header{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:10px;background:white;border-bottom:1px solid #d5dce7}
+select{font:inherit;font-weight:600;color:inherit;border:1px solid #c7d1e0;background:#f7f9fd;border-radius:8px;padding:9px;max-width:100%}
+output{font-variant-numeric:tabular-nums;color:#41536e}
+main{position:relative;overflow:hidden;min-height:0}
+iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1));background:white;border:0;box-shadow:0 6px 30px #16274c20}
+</style>
+<header>
+  <select aria-label="Модель телефона" id="device">
+    <option value="375x667">Маленький · iPhone SE</option>
+    <option value="390x844" selected>Обычный · iPhone 14</option>
+    <option value="414x896">Большой · iPhone 11</option>
+    <option value="393x852">iPhone 15 Pro</option>
+    <option value="430x932">iPhone 15 Pro Max</option>
+  </select>
+  <output for="device" aria-live="polite"></output>
+</header>
+<main><iframe title="Мобильная версия магазина" src="http://127.0.0.1:5173/"></iframe></main>
+<script>
+const device=document.querySelector('select'),frame=document.querySelector('iframe');
+const area=document.querySelector('main'),info=document.querySelector('output');
+const saved=localStorage.getItem('preview-device');
+if([...device.options].some(o=>o.value===saved))device.value=saved;
+function fit(){
+  const scale=Math.min(1,area.clientWidth/frame.width,area.clientHeight/frame.height);
+  frame.style.setProperty('--scale',scale);
+  info.textContent=frame.width+' × '+frame.height+' px · '+Math.round(scale*100)+'%';
+}
+function setDevice(){
+  [frame.width,frame.height]=device.value.split('x');
+  document.title=device.selectedOptions[0].textContent+' · '+frame.width+' × '+frame.height;
+  fit();
+}
+device.addEventListener('change',()=>{
+  setDevice();
+  localStorage.setItem('preview-device',device.value);
+});
+setDevice();
+new ResizeObserver(fit).observe(area);
+</script>
+</html>
