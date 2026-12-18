@@ -1,0 +1,303 @@
+{
+  "rows": 2407,
+  "matched": 41,
+  "duplicates": [
+    {
+      "sku": "07434",
+      "name": "Мобильный комплекс досмотра ШМЕЛЬ XP",
+      "keptSku": "07465"
+    }
+  ],
+  "added": 2365,
+  "priced": 1906,
+  "images": 12382,
+  "matches": [
+    {
+      "sku": "02594",
+      "name": "Глушилка сотовой связи Терминатор 37-5G",
+      "siteId": 22675,
+      "siteName": "Подавитель Терминатор 37 5G",
+      "reason": "Терминатор 37-5G"
+    },
+    {
+      "sku": "04946",
+      "name": "Блокиратор дронов Гарпия Про 120W",
+      "siteId": 1001749,
+      "siteName": "Подавитель дронов Гарпия ПРО 120W",
+      "reason": "Гарпия Про 120W"
+    },
+    {
+      "sku": "07339",
+      "name": "Блокиратор дронов ГАРПИЯ 140W",
+      "siteId": 1001763,
+      "siteName": "Подавитель дронов Гарпия 140W",
+      "reason": "Гарпия 140W"
+    },
+    {
+      "sku": "07341",
+      "name": "Блокиратор дронов Гарпия Про 170W",
+      "siteId": 1001762,
+      "siteName": "Подавитель дронов Гарпия ПРО 170W",
+      "reason": "Гарпия Про 170W"
+    },
+    {
+      "sku": "08915",
+      "name": "Аккумулятор для блокираторов дронов ГАРПИЯ 120",
+      "siteId": 6920,
+      "siteName": "АККУМУЛЯТОР ДЛЯ БЛОКИРАТОРОВ ДРОНОВ ГАРПИЯ 120",
+      "reason": "Название"
+    },
+    {
+      "sku": "14233",
+      "name": "Антидроновое ружье ГАРПИЯ ПРО 160W 8 каналов",
+      "siteId": 1001755,
+      "siteName": "Противодронное ружье Гарпия ПРО 160W",
+      "reason": "Гарпия Про 160W, 8 каналов"
+    },
+    {
+      "sku": "20834",
+      "name": "Аккумулятор для Гарпия ПРО 170 W",
+      "siteId": 1013472,
+      "siteName": "Аккумулятор для подавителя дронов Гарпия ПРО 170W",
+      "reason": "Аккумулятор Гарпия Про 170W"
+    },
+    {
+      "sku": "23734",
+      "name": "Сеткомет для DJI Mavic 3",
+      "siteId": 34332,
+      "siteName": "Сеткомет для квадрокоптера DJi Mavic 3",
+      "reason": "Сеткомет для DJI Mavic 3"
+    },
+    {
+      "sku": "29142",
+      "name": "Детектор дронов aSel Labs H231b",
+      "siteId": 1009346,
+      "siteName": "Портативный детектор дронов aSel Labs H231B",
+      "reason": "aSel Labs H231B"
+    },
+    {
+      "sku": "29147",
+      "name": "Детектор дронов aSel Labs H233",
+      "siteId": 1009344,
+      "siteName": "Стационарный детектор БПЛА и FPV дронов aSel Labs H233",
+      "reason": "aSel Labs H233"
+    },
+    {
+      "sku": "10569",
+      "name": "FPV набор BETAFPV Cetus X FPV Kit",
+      "siteId": 19012,
+      "siteName": "Набор BETAFPV Cetus X Kit (RTF)",
+      "reason": "BETAFPV Cetus X Kit"
+    },
+    {
+      "sku": "10570",
+      "name": "Готовый FPV набор BETAFPV Cetus FPV Kit",
+      "siteId": 19020,
+      "siteName": "Набор BETAFPV FPV Whoop Racing Cetus Kit — Brushed Version (RTF)",
+      "reason": "BETAFPV Cetus Kit"
+    },
+    {
+      "sku": "10573",
+      "name": "Квадрокоптер DJI Mini 3",
+      "siteId": 1004233,
+      "siteName": "Квадрокоптер DJI Mini 3 (DJI RC-N1)",
+      "reason": "DJI Mini 3, RC-N1"
+    },
+    {
+      "sku": "10574",
+      "name": "Квадрокоптер DJI Mini 3 Pro",
+      "siteId": 1004243,
+      "siteName": "Квадрокоптер DJI Mini 3 Pro (DJI RC)",
+      "reason": "DJI Mini 3 Pro, DJI RC"
+    },
+    {
+      "sku": "10575",
+      "name": "Квадрокоптер DJI Mavic 3 Pro",
+      "siteId": 1004548,
+      "siteName": "Квадрокоптер DJI Mavic 3 Pro (DJI RC)",
+      "reason": "DJI Mavic 3 Pro, DJI RC"
+    },
+    {
+      "sku": "10695",
+      "name": "Квадрокоптер DJI Mavic 3 Pro Fly More Combo",
+      "siteId": 1004546,
+      "siteName": "Квадрокоптер DJI Mavic 3 Pro Fly More Combo (DJI RC Pro)",
+      "reason": "DJI Mavic 3 Pro Fly More Combo, RC Pro"
+    },
+    {
+      "sku": "10717",
+      "name": "Квадрокоптер DJI Air 2s Fly More Combo",
+      "siteId": 1004219,
+      "siteName": "Квадрокоптер DJI Air 2S Fly More Combo (DJI RC-N1).",
+      "reason": "DJI Air 2S Fly More Combo, RC-N1"
+    },
+    {
+      "sku": "10718",
+      "name": "Квадрокоптер DJI Mavic 2 Enterprise Advanced",
+      "siteId": 1004202,
+      "siteName": "Квадрокоптер DJI Mavic 2 Enterprise Advanced с тепловизионной камерой",
+      "reason": "DJI Mavic 2 Enterprise Advanced"
+    },
+    {
+      "sku": "10722",
+      "name": "Квадрокоптер DJI Avata Fly Smart Combo",
+      "siteId": 1004264,
+      "siteName": "Квадрокоптер DJI Avata Fly Smart Combo",
+      "reason": "Название"
+    },
+    {
+      "sku": "10736",
+      "name": "Квадрокоптер Autel Robotics EVO Lite+ Premium Bundle",
+      "siteId": 1004298,
+      "siteName": "Квадрокоптер Autel EVO Lite+ Premium Bundle",
+      "reason": "Autel EVO Lite+ Premium Bundle"
+    },
+    {
+      "sku": "10737",
+      "name": "Квадрокоптер Autel Robotics EVO Lite Standard Kit",
+      "siteId": 1004292,
+      "siteName": "Квадрокоптер EVO Lite Standard Bundle",
+      "reason": "Autel EVO Lite Standard"
+    },
+    {
+      "sku": "10738",
+      "name": "Квадрокоптер Autel Robotics EVO Nano Premium Bundle 4K",
+      "siteId": 1004290,
+      "siteName": "Квадрокоптер Autel EVO Nano Premium Bundle",
+      "reason": "Autel EVO Nano Premium Bundle"
+    },
+    {
+      "sku": "10739",
+      "name": "Квадрокоптер Autel Robotics EVO Nano+",
+      "siteId": 1004284,
+      "siteName": "Квадрокоптер EVO Nano+ Standard",
+      "reason": "Autel EVO Nano+ Standard, одна батарея"
+    },
+    {
+      "sku": "10853",
+      "name": "Квадрокоптер Hubsan Zino Mini Pro RTF 4K",
+      "siteId": 2590,
+      "siteName": "Квадрокоптер Hubsan Zino Mini Pro RTF 4k 64GB (1 батарея)",
+      "reason": "Hubsan Zino Mini Pro 64GB, одна батарея"
+    },
+    {
+      "sku": "10884",
+      "name": "Квадрокоптер FIMI X8 SE 2022 V2 Combo",
+      "siteId": 1004322,
+      "siteName": "Квадрокоптер Xiaomi FIMI X8 SE 2022 V2 Combo",
+      "reason": "FIMI X8 SE 2022 V2 Combo"
+    },
+    {
+      "sku": "13478",
+      "name": "Квадрокоптер Hubsan Zino 2 Plus",
+      "siteId": 2654,
+      "siteName": "Радиоуправляемый квадрокоптер Hubsan Zino 2 Plus",
+      "reason": "Hubsan Zino 2 Plus"
+    },
+    {
+      "sku": "13509",
+      "name": "Квадрокоптер DJI Mavic 3 Cine Premium Combo",
+      "siteId": 1004535,
+      "siteName": "Квадрокоптер DJI Mavic 3 Cine Premium Combo",
+      "reason": "Название"
+    },
+    {
+      "sku": "17725",
+      "name": "Квадрокоптер DJI Mavic 3 Classic (DJI RC)",
+      "siteId": 1004532,
+      "siteName": "Квадрокоптер DJI Mavic 3 Classic (DJI RC)",
+      "reason": "Название"
+    },
+    {
+      "sku": "18113",
+      "name": "Квадрокоптер DJI Mini 4 Pro (DJI Rc 2)",
+      "siteId": 1004239,
+      "siteName": "Квадрокоптер DJI Mini 4 Pro (DJI RC 2)",
+      "reason": "Название"
+    },
+    {
+      "sku": "18118",
+      "name": "Промышленный дрон DJI AGRAS T50",
+      "siteId": 1002417,
+      "siteName": "Квадрокоптер DJI Agras T50",
+      "reason": "DJI Agras T50"
+    },
+    {
+      "sku": "18514",
+      "name": "Сельскохозяйственный дрон DJI Agras T30",
+      "siteId": 1002401,
+      "siteName": "Квадрокоптер DJI Agras T30",
+      "reason": "DJI Agras T30"
+    },
+    {
+      "sku": "18517",
+      "name": "Сельскохозяйственный дрон DJI Agras T40",
+      "siteId": 1002411,
+      "siteName": "Квадрокоптер DJI Agras T40",
+      "reason": "DJI Agras T40"
+    },
+    {
+      "sku": "18925",
+      "name": "Готовый FPV набор BETAFPV Aquila16 FPV Kit",
+      "siteId": 1002467,
+      "siteName": "Квадрокоптер BETAFPV Aquila16 FPV Kit",
+      "reason": "BETAFPV Aquila16 FPV Kit"
+    },
+    {
+      "sku": "19058",
+      "name": "Усилитель сигнала AvengeAngel Avenger 2.4G/5.8G для дронов",
+      "siteId": 1002756,
+      "siteName": "Усилитель сигнала Avenge Angel 2.4G/5.8G для дронов",
+      "reason": "Avenge Angel 2.4G/5.8G"
+    },
+    {
+      "sku": "19059",
+      "name": "Усилитель сигнала Инкубатор 2.0 для дронов",
+      "siteId": 1002507,
+      "siteName": "Усилитель сигнала Инкубатор 2.0",
+      "reason": "Инкубатор 2.0"
+    },
+    {
+      "sku": "19064",
+      "name": "Усилитель сигнала ALIENTECH DEIMOX для дрона",
+      "siteId": 1007532,
+      "siteName": "Усилитель сигнала ALIENTECH DEIMOX Antenna Signal Booster Range Extender",
+      "reason": "ALIENTECH DEIMOX"
+    },
+    {
+      "sku": "19088",
+      "name": "Усилитель сигнала Alientech Duo 3 для DJI Rc Pro",
+      "siteId": 1004483,
+      "siteName": "Усилитель сигнала ALIENTECH DUO 3 для RC PRO",
+      "reason": "ALIENTECH DUO 3 RC Pro"
+    },
+    {
+      "sku": "19095",
+      "name": "Усилитель сигнала ALIENTECH DUO II для RC Pro",
+      "siteId": 1004485,
+      "siteName": "Усилитель сигнала ALIENTECH DUO 2 для RC PRO",
+      "reason": "ALIENTECH DUO 2 RC Pro"
+    },
+    {
+      "sku": "19099",
+      "name": "Мобильная станция D-RTK 2 High Precision GNSS",
+      "siteId": 1001395,
+      "siteName": "Мобильная станция D-RTK 2 High Precision GNSS",
+      "reason": "Название"
+    },
+    {
+      "sku": "23199",
+      "name": "Усилитель сигнала Инкубатор 3.0 для дронов",
+      "siteId": 1004495,
+      "siteName": "Усилитель сигнала Инкубатор 3.0 Ящик №1 и №2",
+      "reason": "Инкубатор 3.0, два чемодана"
+    },
+    {
+      "sku": "31993",
+      "name": "Портативная электростанция DJI Power 500",
+      "siteId": 1001936,
+      "siteName": "Портативный источник питания DJI Power 500",
+      "reason": "DJI Power 500"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ export function searchProducts(items,query){
     const title=normalizeSearch(product.name),sku=normalizeSearch(product.sku);
     const titleWords=title.split(' ');
     const extra=normalizeSearch([product.brand,...(product.categories||[])].join(' '));
-    const all=[title,sku,extra].join(' ');
+    const all=[title,sku,extra,...(product.alternateSkus||[])].join(' ');
     if(!tokens.every(token=>all.includes(token)))return null;
     const coverage=60*tokens.filter(token=>titleWords.some(word=>word.startsWith(token))).length/Math.max(titleWords.length,1);
     const score=coverage+(title===phrase?1000:0)+(sku===phrase?900:0)+(title.startsWith(phrase)?300:0)+(title.includes(phrase)?150:0)+tokens.reduce((sum,token)=>sum+(titleWords.some(word=>word.startsWith(token))?30:title.includes(token)?15:2),0);

@@ -8,6 +8,7 @@
     "start": "node server.mjs",
     "build": "node build.mjs",
     "test": "node --test tests/*.test.mjs",
+    "import:general": "python3 scripts/import-general-table.py",
     "import:products": "python3 scripts/import-drones-russia.py",
     "share": "bash scripts/share-preview.sh",
     "import:drones-russia": "python3 scripts/import-drones-russia.py"
